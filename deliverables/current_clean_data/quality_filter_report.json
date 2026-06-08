@@ -1,0 +1,33 @@
+{
+  "excluded_rows": 9905,
+  "exclusion_reason_counts": {
+    "missing_revenue_growth_t": 6683,
+    "nonpositive_assets": 7,
+    "revenue_below_minimum": 3963,
+    "revenue_growth_t_outside_abs_5": 700,
+    "revenue_growth_t_plus_1_outside_abs_5": 875,
+    "target_peer_relative_next_year_revenue_growth_outside_abs_5": 900
+  },
+  "exclusions_path": "outputs/quality_filter_exclusions.csv",
+  "filtered_path": "data/processed/model_dataset_with_macro_quality_filtered.csv",
+  "input_path": "data/processed/model_dataset_with_macro.csv",
+  "input_rows": 41948,
+  "kept_rows": 32043,
+  "kept_year_counts": {
+    "2011": 835,
+    "2012": 2521,
+    "2013": 2730,
+    "2014": 2673,
+    "2015": 2570,
+    "2016": 2499,
+    "2017": 2289,
+    "2018": 2216,
+    "2019": 2614,
+    "2020": 2698,
+    "2021": 2726,
+    "2022": 2878,
+    "2023": 2794
+  },
+  "max_abs_growth": 5.0,
+  "min_revenue": 1000000.0
+}
