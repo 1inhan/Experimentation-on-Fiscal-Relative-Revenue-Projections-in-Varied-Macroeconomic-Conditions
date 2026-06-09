@@ -1,22 +1,69 @@
-# Public M&A
+# Revenue Growth Relative to Industry Peers
 
-An SEC-first public-data research platform that converts company submissions and XBRL facts into source-linked company profiles, canonical financial histories, and deterministic metrics.
+This repository contains a reproducible Python research pipeline for an undergraduate machine-learning thesis on:
 
-This repository implements the first vertical slice from the product specification:
+> Which company-level financial characteristics and macroeconomic conditions are associated with next-year revenue growth relative to industry peers?
+
+The project builds a U.S. public-company annual panel from free public sources, engineers firm and macro features using only information available before the prediction year, and evaluates forecast-safe models for identifying companies likely to outperform their industry median revenue growth.
+
+## Current Research Status
+
+The current recommended model is the **Exp7 full-history walk-forward boosted-tree model**.
+
+The strongest practical finding so far is that the model is better framed as a **ranking/screening model** than as a high-accuracy all-company classifier:
+
+| Backtest | Rows | Accuracy | AUC | Top-10% precision |
+|---|---:|---:|---:|---:|
+| Exp7 walk-forward, 2016-2024 | 25,249 | 63.36% | 68.71% | 81.66% |
+| Exp7 walk-forward, 2021-2024 | 11,862 | 62.20% | 67.18% | 78.60% |
+
+The report below explains the full methodology, experiment sequence, negative results, and open hypotheses:
+
+- [Consultation Report](docs/CONSULTATION_REPORT.md)
+
+## Data Sources
+
+Only free public sources are used:
+
+- SEC Financial Statement Data Sets and EDGAR-derived annual filing metadata
+- FRED macroeconomic time series, aggregated to annual features
+
+The local data pipeline uses CIK as the permanent company identifier. Tickers are not used as primary identifiers.
+
+Large datasets and generated experiment artifacts are intentionally excluded from GitHub by `.gitignore`.
+
+## Data Design
+
+Each modeling row is one company-year:
 
 ```text
-Ticker or CIK
--> CIK resolution
--> SEC submissions
--> SEC Company Facts
--> canonical financial facts
--> deterministic metrics
--> source-linked company profile
+firm_id / CIK
+feature_year = t - 1
+prediction_year = t
+features = firm and macro information available in t - 1
+target = company revenue growth in t - SIC2 industry median revenue growth in t
 ```
 
-The safest workflow is local-only import: manually download SEC files in your browser, then let this app analyze those files from disk without making any SEC network requests.
+The binary classification target used in the later experiments is:
 
-## Install
+```text
+actual_outperform = target_primary_industry_relative_growth > 0
+```
+
+That is, the model predicts whether a company beats the median revenue growth of its SIC2 industry peer group in the next fiscal year.
+
+## Repository Layout
+
+```text
+src/public_mna/        Python package and CLI commands
+tests/                 Unit tests
+docs/                  Methodology and consultation-ready reports
+data/                  Local raw/intermediate/processed data, ignored by Git
+experiments/           Local experiment outputs, ignored by Git
+export/                Local teammate/export bundle, ignored by Git
+```
+
+## Installation
 
 ```bash
 python -m venv .venv
@@ -24,100 +71,108 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-## Configuration
+Run tests:
 
-SEC requests require an identifying user agent.
+```bash
+PYTHONPATH=src python -m pytest
+```
+
+## Main Pipeline Commands
+
+Audit local SEC Financial Statement Data Set downloads:
+
+```bash
+public-mna audit-sec-bulk
+```
+
+Select U.S. annual 10-K filings:
+
+```bash
+public-mna select-annual-filings
+```
+
+Extract annual financial facts:
+
+```bash
+public-mna extract-annual-facts
+```
+
+Build annual company panel:
+
+```bash
+public-mna build-annual-panel
+```
+
+Clean FRED macro data:
+
+```bash
+public-mna clean-fred
+```
+
+Build the independent-year modeling dataset:
+
+```bash
+public-mna build-independent-year
+```
+
+Train the main walk-forward model:
+
+```bash
+public-mna train-walk-forward-pooled-cv \
+  --start-test-year 2012 \
+  --end-test-year 2024 \
+  --min-train-years 1 \
+  --output-dir experiments/experiment_7_walk_forward_pooled_cv_full_history
+```
+
+## Experiment Commands
+
+Important model experiments currently implemented:
+
+```bash
+public-mna train-pooled-macro-interactions
+public-mna train-temporal-validation
+public-mna train-temporal-model-zoo
+public-mna train-walk-forward-pooled-cv
+public-mna train-attention-sequences
+public-mna train-one-year-transfer
+public-mna train-ema-dirichlet
+public-mna train-transformer-sequences
+public-mna train-transfer-gap-weighting
+public-mna train-forecast-safe-ensemble
+public-mna train-diverse-model-ensemble
+public-mna train-regime-dynamic-ensemble
+public-mna train-top-decile-two-stage-ensemble
+public-mna train-stability-penalized-ensemble
+public-mna train-hgb-regularization-grid
+```
+
+## SEC Access Policy
+
+The safest workflow is local-first: manually download SEC bulk Financial Statement Data Set ZIPs and run the pipeline against disk files. The bulk-data workflow makes no SEC API calls during modeling.
+
+For API-based ingestion commands, the client supports:
+
+- configurable `User-Agent`
+- local caching
+- request pacing
+- retry with exponential backoff
+- `Retry-After` handling
+- per-run request budget
+
+Set the SEC user agent with:
 
 ```bash
 export PUBLIC_MNA_SEC_USER_AGENT="PublicMNAResearch/0.1 your-name your-email@example.com"
 ```
 
-Optional:
+## Publication Notes
 
-```bash
-export PUBLIC_MNA_DB="data/public_mna.sqlite3"
-export PUBLIC_MNA_CACHE="data/cache"
-export PUBLIC_MNA_MIN_INTERVAL="0.25"
-export PUBLIC_MNA_MAX_REQUESTS="50"
-```
+This repo is configured to keep large data artifacts out of Git:
 
-The default request interval is 0.25 seconds, or at most 4 requests per second from a single process. The default per-run request budget is 50 requests. Both defaults are intentionally below the SEC's published maximum request rate.
+- `data/`
+- `experiments/`
+- `export/`
+- local SQLite databases
 
-## CLI
-
-Initialize the database:
-
-```bash
-public-mna init-db
-```
-
-Ingest a company by ticker or CIK:
-
-```bash
-public-mna ingest AAPL
-public-mna ingest 320193
-```
-
-Import already-downloaded SEC JSON files without any network requests:
-
-```bash
-public-mna import-local \
-  --submissions path/to/CIK0000320193-submissions.json \
-  --company-facts path/to/CIK0000320193-companyfacts.json
-```
-
-Show a source-linked company profile and metrics:
-
-```bash
-public-mna profile AAPL
-```
-
-Export canonical financial facts or metrics:
-
-```bash
-public-mna export-financials AAPL --out exports/aapl_financials.csv
-public-mna export-metrics AAPL --out exports/aapl_metrics.csv
-```
-
-## Implemented Scope
-
-- SEC ticker/CIK lookup from the official company tickers JSON
-- SEC submissions retrieval and filing storage
-- SEC Company Facts retrieval and immutable raw fact storage
-- SQLite schema for the core canonical model in the spec
-- Ingestion manifest with URL, status, headers, content hash, and parser version
-- Versioned canonical mappings for core financial metrics
-- Deterministic calculations with warnings and lineage
-- CSV/JSON-style CLI output
-- Unit tests for period classification, normalization, metrics, and ingestion idempotency
-
-## SEC Request Behavior
-
-Use `public-mna import-local` when you want the application to make zero SEC requests. In that mode, the user manually obtains the SEC JSON files and the app only parses local disk files.
-
-For `public-mna ingest AAPL`, the MVP makes only these live SEC HTTP GET requests when the cache is cold:
-
-1. `https://www.sec.gov/files/company_tickers_exchange.json`
-2. `https://data.sec.gov/submissions/CIK0000320193.json`
-3. `https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json`
-
-It does not download every filing document. The 1,000 filing rows come from the submissions JSON metadata response.
-
-The HTTP client uses:
-
-- Declared `User-Agent`
-- Request pacing
-- Per-run request budget
-- Retries with exponential backoff
-- `Retry-After` handling for rate-limit responses
-- Local caching
-- Conditional requests with `ETag` / `Last-Modified` when available
-
-For local imports, the ingestion manifest stores `file://` source URLs, file timestamps, SHA-256 hashes, parser version, and processing status.
-
-## Known Limitations
-
-- Filing document parsing, risk extraction, transaction pages, and comparable-company scoring are not implemented yet.
-- No real-time market prices or trading multiples are calculated.
-- Company-extension mappings use conservative label matching only where configured.
-- The `ingest` CLI command uses SEC public APIs directly and should be run with a compliant user agent and reasonable cadence. The `import-local` command makes no SEC network requests.
+For a public GitHub release, publish the code, tests, README, and consultation report. Release datasets and large prediction files separately only if needed.

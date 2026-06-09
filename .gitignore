@@ -6,3 +6,8 @@ data/
 exports/
 .DS_Store
 outputs/
+experiments/
+export/
+deliverables/
+share_packages/
+*.sqlite3
