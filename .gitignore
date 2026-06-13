@@ -6,8 +6,10 @@ data/
 exports/
 .DS_Store
 outputs/
-experiments/
 export/
 deliverables/
 share_packages/
 *.sqlite3
+
+# Raw per-row prediction dumps over 25MB are kept locally only;
+# smaller ones are committed gzipped. See docs/EXTERNAL_REVIEW_LOG.md
