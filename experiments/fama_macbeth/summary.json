@@ -1,0 +1,338 @@
+{
+  "bonferroni_threshold_abs_t": 3.6793515922719813,
+  "collinear_characteristics_dropped": {
+    "firm_equity_issuance_proxy_lag1": "firm_growth_diluted_shares_lag1",
+    "firm_margin_expansion_lag1": "firm_growth_gross_profit_lag1",
+    "firm_rel_accounts_receivable_growth_same_filing_lag1": "firm_accounts_receivable_growth_same_filing_lag1",
+    "firm_rel_acquisition_intensity_assets_zero_filled_lag1": "firm_acquisition_intensity_assets_zero_filled_lag1",
+    "firm_rel_asset_turnover_lag1": "firm_asset_turnover_lag1",
+    "firm_rel_cost_of_revenue_growth_same_filing_lag1": "firm_cost_of_revenue_growth_same_filing_lag1",
+    "firm_rel_debt_issuance_to_assets_lag1": "firm_debt_issuance_to_assets_lag1",
+    "firm_rel_deferred_revenue_to_revenue_zero_filled_lag1": "firm_deferred_revenue_to_revenue_zero_filled_lag1",
+    "firm_rel_goodwill_change_to_assets_zero_filled_lag1": "firm_goodwill_change_to_assets_zero_filled_lag1",
+    "firm_rel_gross_margin_lag1": "firm_gross_margin_lag1",
+    "firm_rel_growth_assets_lag1": "firm_growth_assets_lag1",
+    "firm_rel_growth_capital_expenditures_lag1": "firm_growth_capital_expenditures_lag1",
+    "firm_rel_growth_cost_of_revenue_lag1": "firm_growth_cost_of_revenue_lag1",
+    "firm_rel_growth_current_liabilities_lag1": "firm_growth_current_liabilities_lag1",
+    "firm_rel_growth_rd_expense_lag1": "firm_growth_rd_expense_lag1",
+    "firm_rel_growth_revenue_lag1": "firm_growth_revenue_lag1",
+    "firm_rel_growth_sga_expense_lag1": "firm_growth_sga_expense_lag1",
+    "firm_rel_inorganic_asset_growth_lag1": "firm_inorganic_asset_growth_lag1",
+    "firm_rel_inventory_growth_same_filing_lag1": "firm_inventory_growth_same_filing_lag1",
+    "firm_rel_noncash_asset_growth_lag1": "firm_noncash_asset_growth_lag1",
+    "firm_rel_operating_margin_lag1": "firm_operating_margin_lag1",
+    "firm_rel_q_latest_yoy_growth_lag1": "firm_q_latest_yoy_growth_lag1",
+    "firm_rel_q_trailing4_yoy_growth_lag1": "firm_q_trailing4_yoy_growth_lag1",
+    "firm_rel_q_yoy_acceleration_lag1": "firm_q_yoy_acceleration_lag1",
+    "firm_rel_revenue_cagr_2y_lag1": "firm_revenue_cagr_2y_lag1",
+    "firm_rel_revenue_growth_accel_lag1": "firm_revenue_growth_accel_lag1",
+    "firm_rel_revenue_growth_same_filing_lag1": "firm_revenue_growth_same_filing_lag1",
+    "firm_rel_spend_ahead_of_revenue_lag1": "firm_spend_ahead_of_revenue_lag1"
+  },
+  "dataset_path": "data/processed/independent_year_rebuilt_dataset.csv",
+  "multivariate": [
+    {
+      "abs_t_stat": 11.124959677304242,
+      "characteristic": "firm_log_revenue_lag1",
+      "mean_coefficient": -0.21782444948474014,
+      "n_years": 14,
+      "newey_west_se": 0.01957979676358904,
+      "share_years_positive": 0.0,
+      "t_stat": -11.124959677304242
+    },
+    {
+      "abs_t_stat": 10.108145792935407,
+      "characteristic": "firm_asset_turnover_lag1",
+      "mean_coefficient": -0.22247338718910425,
+      "n_years": 14,
+      "newey_west_se": 0.02200931721271681,
+      "share_years_positive": 0.0,
+      "t_stat": -10.108145792935407
+    },
+    {
+      "abs_t_stat": 8.341297170865996,
+      "characteristic": "firm_company_minus_peer_revenue_growth_t_lag1",
+      "mean_coefficient": 0.10406361507179741,
+      "n_years": 14,
+      "newey_west_se": 0.012475711264102282,
+      "share_years_positive": 0.9285714285714286,
+      "t_stat": 8.341297170865996
+    },
+    {
+      "abs_t_stat": 8.316792909975605,
+      "characteristic": "firm_growth_assets_lag1",
+      "mean_coefficient": 0.26395367297509104,
+      "n_years": 14,
+      "newey_west_se": 0.031737434830016134,
+      "share_years_positive": 0.9285714285714286,
+      "t_stat": 8.316792909975605
+    },
+    {
+      "abs_t_stat": 6.41936615416749,
+      "characteristic": "firm_acquisition_intensity_assets_zero_filled_lag1",
+      "mean_coefficient": 0.06881867677069212,
+      "n_years": 14,
+      "newey_west_se": 0.010720478489299856,
+      "share_years_positive": 1.0,
+      "t_stat": 6.41936615416749
+    },
+    {
+      "abs_t_stat": 5.857069549117597,
+      "characteristic": "firm_gross_margin_lag1",
+      "mean_coefficient": -0.1024301587916343,
+      "n_years": 14,
+      "newey_west_se": 0.01748829477482746,
+      "share_years_positive": 0.0,
+      "t_stat": -5.857069549117597
+    },
+    {
+      "abs_t_stat": 3.8240981705415122,
+      "characteristic": "firm_rd_intensity_lag1",
+      "mean_coefficient": 0.13757818837263008,
+      "n_years": 14,
+      "newey_west_se": 0.03597663612101995,
+      "share_years_positive": 0.9285714285714286,
+      "t_stat": 3.8240981705415122
+    },
+    {
+      "abs_t_stat": 3.25318751053173,
+      "characteristic": "firm_inorganic_asset_growth_lag1",
+      "mean_coefficient": -0.0662198471708094,
+      "n_years": 14,
+      "newey_west_se": 0.020355373600947413,
+      "share_years_positive": 0.21428571428571427,
+      "t_stat": -3.25318751053173
+    },
+    {
+      "abs_t_stat": 1.6888804732040623,
+      "characteristic": "firm_goodwill_change_to_assets_zero_filled_lag1",
+      "mean_coefficient": -0.01584354521502546,
+      "n_years": 14,
+      "newey_west_se": 0.009381093254614906,
+      "share_years_positive": 0.42857142857142855,
+      "t_stat": -1.6888804732040623
+    },
+    {
+      "abs_t_stat": 1.1644401089796979,
+      "characteristic": "firm_revenue_growth_accel_lag1",
+      "mean_coefficient": -0.01765676229981489,
+      "n_years": 14,
+      "newey_west_se": 0.01516330652272537,
+      "share_years_positive": 0.5714285714285714,
+      "t_stat": -1.1644401089796979
+    },
+    {
+      "abs_t_stat": 0.4503181720130769,
+      "characteristic": "firm_spend_ahead_of_revenue_lag1",
+      "mean_coefficient": 0.004718221988577254,
+      "n_years": 14,
+      "newey_west_se": 0.01047752962640877,
+      "share_years_positive": 0.6428571428571429,
+      "t_stat": 0.4503181720130769
+    }
+  ],
+  "n_characteristics_tested": 131,
+  "n_rows": 31820,
+  "n_significant_after_bonferroni": 107,
+  "n_significant_at_abs_t_2": 118,
+  "n_years": 14,
+  "newey_west_lags": 1,
+  "outputs": {
+    "config": "experiments/fama_macbeth/config.json",
+    "multivariate": "experiments/fama_macbeth/fama_macbeth_multivariate.csv",
+    "multivariate_by_year": "experiments/fama_macbeth/fama_macbeth_multivariate_by_year.csv",
+    "summary": "experiments/fama_macbeth/summary.json",
+    "univariate": "experiments/fama_macbeth/fama_macbeth_univariate.csv"
+  },
+  "sparse_characteristics_dropped": [
+    "firm_basic_eps_lag1",
+    "firm_diluted_eps_lag1",
+    "firm_growth_contract_assets_lag1",
+    "firm_growth_remaining_performance_obligation_lag1"
+  ],
+  "target_column": "target_primary_industry_relative_growth",
+  "top_univariate": [
+    {
+      "abs_t_stat": 31.935899023250546,
+      "characteristic": "firm_accounts_receivable_growth_same_filing_lag1",
+      "mean_coefficient": 0.3264420551127955,
+      "mean_top_decile_outperform_rate": 0.7163733269515079,
+      "mean_top_minus_bottom_decile_target": 0.32081042432047685,
+      "n_years": 14,
+      "newey_west_se": 0.01022179005748776,
+      "share_years_positive": 1.0,
+      "t_stat": 31.935899023250546
+    },
+    {
+      "abs_t_stat": 24.584317359345633,
+      "characteristic": "firm_growth_accounts_receivable_lag1",
+      "mean_coefficient": 0.2881027676116896,
+      "mean_top_decile_outperform_rate": 0.7007555571866371,
+      "mean_top_minus_bottom_decile_target": 0.27006857761521796,
+      "n_years": 13,
+      "newey_west_se": 0.01171896552588915,
+      "share_years_positive": 1.0,
+      "t_stat": 24.584317359345633
+    },
+    {
+      "abs_t_stat": 22.529781294512446,
+      "characteristic": "firm_revenue_growth_same_filing_lag1",
+      "mean_coefficient": 0.3105099219293379,
+      "mean_top_decile_outperform_rate": 0.6920941844734374,
+      "mean_top_minus_bottom_decile_target": 0.3291890084937446,
+      "n_years": 14,
+      "newey_west_se": 0.013782198676068306,
+      "share_years_positive": 1.0,
+      "t_stat": 22.529781294512446
+    },
+    {
+      "abs_t_stat": 20.9761455241631,
+      "characteristic": "firm_q_prior_yoy_growth_lag1",
+      "mean_coefficient": 0.2692796636638561,
+      "mean_top_decile_outperform_rate": 0.6929688031704389,
+      "mean_top_minus_bottom_decile_target": 0.27812645394136787,
+      "n_years": 14,
+      "newey_west_se": 0.012837423508225766,
+      "share_years_positive": 1.0,
+      "t_stat": 20.9761455241631
+    },
+    {
+      "abs_t_stat": 19.147489639055017,
+      "characteristic": "firm_cost_of_revenue_growth_same_filing_lag1",
+      "mean_coefficient": 0.248899903631513,
+      "mean_top_decile_outperform_rate": 0.6427805728418108,
+      "mean_top_minus_bottom_decile_target": 0.21216487255208508,
+      "n_years": 14,
+      "newey_west_se": 0.012999088043574828,
+      "share_years_positive": 1.0,
+      "t_stat": 19.147489639055017
+    },
+    {
+      "abs_t_stat": 18.61796671452366,
+      "characteristic": "firm_q_latest_share_of_trailing4_lag1",
+      "mean_coefficient": 0.3732077890391439,
+      "mean_top_decile_outperform_rate": 0.6849358620157056,
+      "mean_top_minus_bottom_decile_target": 0.39020663050653265,
+      "n_years": 14,
+      "newey_west_se": 0.02004557182648784,
+      "share_years_positive": 1.0,
+      "t_stat": 18.61796671452366
+    },
+    {
+      "abs_t_stat": 17.683952203621377,
+      "characteristic": "firm_growth_liabilities_lag1",
+      "mean_coefficient": 0.32822931637344094,
+      "mean_top_decile_outperform_rate": 0.7175824514738712,
+      "mean_top_minus_bottom_decile_target": 0.3173061139431666,
+      "n_years": 13,
+      "newey_west_se": 0.01856085747088963,
+      "share_years_positive": 1.0,
+      "t_stat": 17.683952203621377
+    },
+    {
+      "abs_t_stat": 17.489442728965447,
+      "characteristic": "firm_current_liabilities_growth_same_filing_lag1",
+      "mean_coefficient": 0.2990832014235218,
+      "mean_top_decile_outperform_rate": 0.6969622091502614,
+      "mean_top_minus_bottom_decile_target": 0.30570954577797155,
+      "n_years": 14,
+      "newey_west_se": 0.01710078508837734,
+      "share_years_positive": 1.0,
+      "t_stat": 17.489442728965447
+    },
+    {
+      "abs_t_stat": 17.012686356191846,
+      "characteristic": "firm_inventory_growth_same_filing_lag1",
+      "mean_coefficient": 0.25125535657089243,
+      "mean_top_decile_outperform_rate": 0.6849092860419261,
+      "mean_top_minus_bottom_decile_target": 0.22743252770806135,
+      "n_years": 14,
+      "newey_west_se": 0.01476870561828978,
+      "share_years_positive": 1.0,
+      "t_stat": 17.012686356191846
+    },
+    {
+      "abs_t_stat": 16.73343656504531,
+      "characteristic": "firm_growth_cost_of_revenue_lag1",
+      "mean_coefficient": 0.23553351500664668,
+      "mean_top_decile_outperform_rate": 0.6637998825790299,
+      "mean_top_minus_bottom_decile_target": 0.196939063503346,
+      "n_years": 13,
+      "newey_west_se": 0.014075621232440421,
+      "share_years_positive": 1.0,
+      "t_stat": 16.73343656504531
+    },
+    {
+      "abs_t_stat": 16.713128084130265,
+      "characteristic": "firm_growth_sga_expense_lag1",
+      "mean_coefficient": 0.18351529564037297,
+      "mean_top_decile_outperform_rate": 0.6062443376387907,
+      "mean_top_minus_bottom_decile_target": 0.13913279930136874,
+      "n_years": 13,
+      "newey_west_se": 0.010980308097717958,
+      "share_years_positive": 1.0,
+      "t_stat": 16.713128084130265
+    },
+    {
+      "abs_t_stat": 16.37939221523881,
+      "characteristic": "firm_accounts_payable_growth_same_filing_lag1",
+      "mean_coefficient": 0.2596410224935212,
+      "mean_top_decile_outperform_rate": 0.6820366074133918,
+      "mean_top_minus_bottom_decile_target": 0.2550879829810831,
+      "n_years": 14,
+      "newey_west_se": 0.015851688455934303,
+      "share_years_positive": 1.0,
+      "t_stat": 16.37939221523881
+    },
+    {
+      "abs_t_stat": 16.081099620631797,
+      "characteristic": "firm_growth_inventory_lag1",
+      "mean_coefficient": 0.22021197822184216,
+      "mean_top_decile_outperform_rate": 0.650833836456801,
+      "mean_top_minus_bottom_decile_target": 0.18765583509611852,
+      "n_years": 13,
+      "newey_west_se": 0.013693838320565695,
+      "share_years_positive": 1.0,
+      "t_stat": 16.081099620631797
+    },
+    {
+      "abs_t_stat": 15.663586242791215,
+      "characteristic": "firm_q_latest_yoy_growth_lag1",
+      "mean_coefficient": 0.3272622263738843,
+      "mean_top_decile_outperform_rate": 0.7160169474609003,
+      "mean_top_minus_bottom_decile_target": 0.31594015340321263,
+      "n_years": 14,
+      "newey_west_se": 0.02089318635599806,
+      "share_years_positive": 1.0,
+      "t_stat": 15.663586242791215
+    },
+    {
+      "abs_t_stat": 15.623679065704735,
+      "characteristic": "firm_growth_current_liabilities_lag1",
+      "mean_coefficient": 0.2810716438895643,
+      "mean_top_decile_outperform_rate": 0.6676819057868436,
+      "mean_top_minus_bottom_decile_target": 0.27312699751541725,
+      "n_years": 13,
+      "newey_west_se": 0.017990106088811037,
+      "share_years_positive": 1.0,
+      "t_stat": 15.623679065704735
+    }
+  ],
+  "years": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ]
+}

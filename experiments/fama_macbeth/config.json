@@ -1,0 +1,15 @@
+{
+  "dataset_path": "data/processed/independent_year_rebuilt_dataset.csv",
+  "end_year": 2024,
+  "group_columns": [
+    "prediction_year",
+    "industry_id"
+  ],
+  "min_coverage": 0.05,
+  "min_year_rows": 200,
+  "newey_west_lags": 1,
+  "output_dir": "experiments/fama_macbeth",
+  "start_year": 2011,
+  "target_column": "target_primary_industry_relative_growth",
+  "winsorize_target": 5.0
+}
