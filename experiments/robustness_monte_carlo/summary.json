@@ -1,0 +1,112 @@
+{
+  "auc": {
+    "mean": 0.7540313704388041,
+    "p05": 0.7242439651170163,
+    "p50": 0.7574817629402781,
+    "p95": 0.7726946028286827,
+    "std": 0.01770054713867138
+  },
+  "by_test_year": [
+    {
+      "auc": 0.7484,
+      "test_year": 2011,
+      "top10_precision": 0.8477
+    },
+    {
+      "auc": 0.739,
+      "test_year": 2012,
+      "top10_precision": 0.8807
+    },
+    {
+      "auc": 0.7611,
+      "test_year": 2013,
+      "top10_precision": 0.904
+    },
+    {
+      "auc": 0.769,
+      "test_year": 2014,
+      "top10_precision": 0.9244
+    },
+    {
+      "auc": 0.7706,
+      "test_year": 2015,
+      "top10_precision": 0.9029
+    },
+    {
+      "auc": 0.7707,
+      "test_year": 2016,
+      "top10_precision": 0.9366
+    },
+    {
+      "auc": 0.7545,
+      "test_year": 2017,
+      "top10_precision": 0.9174
+    },
+    {
+      "auc": 0.7629,
+      "test_year": 2018,
+      "top10_precision": 0.9086
+    },
+    {
+      "auc": 0.757,
+      "test_year": 2019,
+      "top10_precision": 0.925
+    },
+    {
+      "auc": 0.7287,
+      "test_year": 2020,
+      "top10_precision": 0.8686
+    },
+    {
+      "auc": 0.6888,
+      "test_year": 2021,
+      "top10_precision": 0.85
+    },
+    {
+      "auc": 0.7527,
+      "test_year": 2022,
+      "top10_precision": 0.8615
+    },
+    {
+      "auc": 0.7499,
+      "test_year": 2023,
+      "top10_precision": 0.8958
+    },
+    {
+      "auc": 0.7636,
+      "test_year": 2024,
+      "top10_precision": 0.8838
+    }
+  ],
+  "chronological_worlds": {
+    "mean_auc": 0.7502133480767397,
+    "mean_top10": 0.8794528349074221,
+    "n": 30
+  },
+  "config": {
+    "dataset_path": "data/processed/independent_year_rebuilt_dataset.csv",
+    "min_test_rows": 200,
+    "n_train_years": 8,
+    "n_worlds": 200,
+    "output_dir": "experiments/robustness_monte_carlo",
+    "random_seed": 2026,
+    "target_column": "target_primary_industry_relative_growth"
+  },
+  "interpretation": "NOT forecast-safe. Worlds may train on years after the test year, so these numbers are a stability diagnostic and must not be quoted as forecast performance. The chronological walk-forward remains the reported result.",
+  "outputs": {
+    "worlds": "experiments/robustness_monte_carlo/monte_carlo_worlds.csv"
+  },
+  "top10_precision": {
+    "mean": 0.8938332190507744,
+    "p05": 0.8447939991043439,
+    "p50": 0.8969072164948454,
+    "p95": 0.9365671641791045,
+    "std": 0.030019742615784852
+  },
+  "worlds_run": 200,
+  "worlds_training_on_future_years": {
+    "mean_auc": 0.754705139090933,
+    "mean_top10": 0.8963709338996011,
+    "n": 170
+  }
+}
