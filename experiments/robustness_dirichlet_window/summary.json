@@ -1,0 +1,192 @@
+{
+  "best": {
+    "auc": 0.7471,
+    "candidate": "one_hot_lag1",
+    "top10_precision": 0.8932,
+    "weights": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "best_minus_lag1_only_top10": 0.0,
+  "candidates_evaluated": 70,
+  "config": {
+    "alpha": 1.0,
+    "dataset_path": "data/processed/independent_year_rebuilt_dataset.csv",
+    "end_test_year": 2024,
+    "max_lag": 5,
+    "n_draws": 60,
+    "output_dir": "experiments/robustness_dirichlet_window",
+    "random_seed": 2026,
+    "start_test_year": 2016,
+    "target_column": "target_primary_industry_relative_growth"
+  },
+  "correlation_weight_on_lag1_vs_top10": 0.6124,
+  "lag1_only": {
+    "auc": 0.7471,
+    "top10_precision": 0.8932,
+    "weights": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "lag_coverage": {
+    "lag1": 0.6227427133173127,
+    "lag2": 0.5058502498300553,
+    "lag3": 0.408563573685309,
+    "lag4": 0.3285839343277684,
+    "lag5": 0.26322623931998596
+  },
+  "outputs": {
+    "results": "experiments/robustness_dirichlet_window/dirichlet_window_results.csv"
+  },
+  "rank_of_lag1_only": 1,
+  "top_10_candidates": [
+    {
+      "auc": 0.7470523465064847,
+      "candidate": "one_hot_lag1",
+      "effective_lags": 1.0,
+      "top10_precision": 0.8931951753784015,
+      "weight_on_lag1": 1.0,
+      "weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "auc": 0.7409114858284738,
+      "candidate": "dirichlet_038",
+      "effective_lags": 1.6740374275968433,
+      "top10_precision": 0.8796646705817899,
+      "weight_on_lag1": 0.7630037525738934,
+      "weights": [
+        0.763,
+        0.0684,
+        0.0301,
+        0.071,
+        0.0676
+      ]
+    },
+    {
+      "auc": 0.734587382619944,
+      "candidate": "dirichlet_047",
+      "effective_lags": 2.09615580241045,
+      "top10_precision": 0.8766277804038669,
+      "weight_on_lag1": 0.6476595823643863,
+      "weights": [
+        0.6477,
+        0.2182,
+        0.0351,
+        0.0057,
+        0.0934
+      ]
+    },
+    {
+      "auc": 0.7241281266030768,
+      "candidate": "dirichlet_051",
+      "effective_lags": 3.3017867258214095,
+      "top10_precision": 0.8750651736422353,
+      "weight_on_lag1": 0.4704258636701398,
+      "weights": [
+        0.4704,
+        0.1592,
+        0.1743,
+        0.1556,
+        0.0405
+      ]
+    },
+    {
+      "auc": 0.7266793910295473,
+      "candidate": "ema_half_life_1",
+      "effective_lags": 2.8181818181818183,
+      "top10_precision": 0.8712700245662864,
+      "weight_on_lag1": 0.5161290322580645,
+      "weights": [
+        0.5161,
+        0.2581,
+        0.129,
+        0.0645,
+        0.0323
+      ]
+    },
+    {
+      "auc": 0.7307225346241802,
+      "candidate": "dirichlet_022",
+      "effective_lags": 2.1732853347487873,
+      "top10_precision": 0.86639254718917,
+      "weight_on_lag1": 0.641619503220022,
+      "weights": [
+        0.6416,
+        0.065,
+        0.1989,
+        0.0373,
+        0.0571
+      ]
+    },
+    {
+      "auc": 0.7221508884386117,
+      "candidate": "dirichlet_027",
+      "effective_lags": 3.2736859795301885,
+      "top10_precision": 0.8651981789695863,
+      "weight_on_lag1": 0.4807187815687559,
+      "weights": [
+        0.4807,
+        0.0662,
+        0.1759,
+        0.1208,
+        0.1563
+      ]
+    },
+    {
+      "auc": 0.7133734965218959,
+      "candidate": "ema_half_life_2",
+      "effective_lags": 4.077321600634516,
+      "top10_precision": 0.8619358365597878,
+      "weight_on_lag1": 0.35578829843622123,
+      "weights": [
+        0.3558,
+        0.2516,
+        0.1779,
+        0.1258,
+        0.0889
+      ]
+    },
+    {
+      "auc": 0.724228948244847,
+      "candidate": "dirichlet_004",
+      "effective_lags": 2.7419905627044017,
+      "top10_precision": 0.8618970836421156,
+      "weight_on_lag1": 0.5342514194610758,
+      "weights": [
+        0.5343,
+        0.0818,
+        0.1522,
+        0.0096,
+        0.2221
+      ]
+    },
+    {
+      "auc": 0.7230912017589304,
+      "candidate": "dirichlet_032",
+      "effective_lags": 2.327613214005939,
+      "top10_precision": 0.8617935027988513,
+      "weight_on_lag1": 0.5912522265507917,
+      "weights": [
+        0.5913,
+        0.021,
+        0.2579,
+        0.0166,
+        0.1133
+      ]
+    }
+  ]
+}
