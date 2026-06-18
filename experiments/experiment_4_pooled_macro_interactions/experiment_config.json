@@ -1,0 +1,12 @@
+{
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "hgb_max_iter": 300,
+  "k_folds": 5,
+  "logistic_c": 1.0,
+  "output_dir": "experiments/experiment_4_pooled_macro_interactions",
+  "random_seed": 2026,
+  "repetitions": 3,
+  "target_column": "target_primary_industry_relative_growth",
+  "winsorize_lower": 0.01,
+  "winsorize_upper": 0.99
+}

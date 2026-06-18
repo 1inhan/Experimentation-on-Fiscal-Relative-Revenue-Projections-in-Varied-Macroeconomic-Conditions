@@ -1,0 +1,346 @@
+{
+  "cv_design": {
+    "k_folds": 5,
+    "repetitions": 3,
+    "stratification": "industry_id x actual_outperform where feasible, with target-only fallback",
+    "type": "pooled repeated stratified k-fold"
+  },
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "experiment": "experiment_4_pooled_macro_interactions",
+  "feature_count_total": 440,
+  "feature_metadata_counts": {
+    "base_feature_count": 84,
+    "firm_macro_interaction_count": 84,
+    "industry_dummy_count": 38,
+    "industry_regime_interaction_count": 228,
+    "regime_count": 6,
+    "total_feature_count": 440
+  },
+  "models": [
+    "logistic_macro_interactions",
+    "hist_gradient_boosting_macro_interactions"
+  ],
+  "output_dir": "experiments/experiment_4_pooled_macro_interactions",
+  "outputs": {
+    "confidence_slices": "experiments/experiment_4_pooled_macro_interactions/confidence_slices.csv",
+    "confidence_slices_by_year": "experiments/experiment_4_pooled_macro_interactions/confidence_slices_by_year.csv",
+    "experiment_config": "experiments/experiment_4_pooled_macro_interactions/experiment_config.json",
+    "feature_metadata": "experiments/experiment_4_pooled_macro_interactions/feature_metadata.json",
+    "fold_assignments": "experiments/experiment_4_pooled_macro_interactions/pooled_cv_fold_assignments.csv",
+    "logistic_coefficients_by_fold": "experiments/experiment_4_pooled_macro_interactions/logistic_coefficients_by_fold.csv",
+    "logistic_feature_summary": "experiments/experiment_4_pooled_macro_interactions/logistic_feature_summary.csv",
+    "metrics_by_fold": "experiments/experiment_4_pooled_macro_interactions/metrics_by_fold.csv",
+    "metrics_by_industry": "experiments/experiment_4_pooled_macro_interactions/metrics_by_industry.csv",
+    "metrics_by_industry_regime": "experiments/experiment_4_pooled_macro_interactions/metrics_by_industry_regime.csv",
+    "metrics_by_regime": "experiments/experiment_4_pooled_macro_interactions/metrics_by_regime.csv",
+    "metrics_by_year": "experiments/experiment_4_pooled_macro_interactions/metrics_by_year.csv",
+    "predictions": "experiments/experiment_4_pooled_macro_interactions/classification_predictions.csv",
+    "summary": "experiments/experiment_4_pooled_macro_interactions/summary.json"
+  },
+  "overall_metrics_mean": [
+    {
+      "accuracy": 0.645917764778395,
+      "auc": 0.7063881037148273,
+      "balanced_accuracy": 0.6459177383205329,
+      "model": "hist_gradient_boosting_macro_interactions",
+      "precision_outperform": 0.6505680217971666,
+      "recall_outperform": 0.6305914918820474
+    },
+    {
+      "accuracy": 0.5847487640720636,
+      "auc": 0.616811657245302,
+      "balanced_accuracy": 0.58474835829719,
+      "model": "logistic_macro_interactions",
+      "precision_outperform": 0.5903306550976288,
+      "recall_outperform": 0.5538305738026832
+    }
+  ],
+  "prediction_years": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "rows": 37737,
+  "target_column": "target_primary_industry_relative_growth",
+  "top_confidence_slices": [
+    {
+      "actual_outperform_rate": 0.8368662780427486,
+      "mean_predicted_probability": 0.808566737049206,
+      "min_predicted_probability": 0.7392978974902734,
+      "model": "hist_gradient_boosting_macro_interactions",
+      "selected_unique_company_years": 4837,
+      "selected_validation_observations": 11322,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.7644305083248686,
+      "mean_predicted_probability": 0.7514074194116412,
+      "min_predicted_probability": 0.6545592269290014,
+      "model": "hist_gradient_boosting_macro_interactions",
+      "selected_unique_company_years": 9473,
+      "selected_validation_observations": 22643,
+      "slice": "top_20pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.7160522906606995,
+      "mean_predicted_probability": 0.7083299246909823,
+      "min_predicted_probability": 0.5920432398363494,
+      "model": "hist_gradient_boosting_macro_interactions",
+      "selected_unique_company_years": 13784,
+      "selected_validation_observations": 33964,
+      "slice": "top_30pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.6782599094622943,
+      "mean_predicted_probability": 0.6726106034694844,
+      "min_predicted_probability": 0.5399315891459757,
+      "model": "hist_gradient_boosting_macro_interactions",
+      "selected_unique_company_years": 17933,
+      "selected_validation_observations": 45285,
+      "slice": "top_40pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.6454792778150726,
+      "mean_predicted_probability": 0.64133895395479,
+      "min_predicted_probability": 0.4929925527186772,
+      "model": "hist_gradient_boosting_macro_interactions",
+      "selected_unique_company_years": 21784,
+      "selected_validation_observations": 56606,
+      "slice": "top_50pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.6849496555378908,
+      "mean_predicted_probability": 0.719388376222065,
+      "min_predicted_probability": 0.6295115756123811,
+      "model": "logistic_macro_interactions",
+      "selected_unique_company_years": 4484,
+      "selected_validation_observations": 11322,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.6545952391467562,
+      "mean_predicted_probability": 0.6582382237389115,
+      "min_predicted_probability": 0.5722860730532322,
+      "model": "logistic_macro_interactions",
+      "selected_unique_company_years": 8952,
+      "selected_validation_observations": 22643,
+      "slice": "top_20pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.6296667059239195,
+      "mean_predicted_probability": 0.6237827289671839,
+      "min_predicted_probability": 0.5394364681655566,
+      "model": "logistic_macro_interactions",
+      "selected_unique_company_years": 13245,
+      "selected_validation_observations": 33964,
+      "slice": "top_30pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.6048581207905488,
+      "mean_predicted_probability": 0.5995441457085682,
+      "min_predicted_probability": 0.5150123675930162,
+      "model": "logistic_macro_interactions",
+      "selected_unique_company_years": 17336,
+      "selected_validation_observations": 45285,
+      "slice": "top_40pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.583948698017878,
+      "mean_predicted_probability": 0.5804678887549798,
+      "min_predicted_probability": 0.49364530843253446,
+      "model": "logistic_macro_interactions",
+      "selected_unique_company_years": 21251,
+      "selected_validation_observations": 56606,
+      "slice": "top_50pct_predicted_probability"
+    }
+  ],
+  "top_logistic_features_by_abs_standardized_coefficient": [
+    {
+      "feature": "interact__firm_log_revenue_lag1__x__macro_ten_year_two_year_spread_avg_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.8325072455008935,
+      "mean_coefficient": -0.8325072455008935,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "firm_log_revenue_lag1",
+      "feature_group": "firm_base",
+      "mean_abs_coefficient": 0.43789772720029957,
+      "mean_coefficient": -0.43789772720029957,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "interact__firm_log_assets_lag1__x__macro_recession_any_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.4334795592731143,
+      "mean_coefficient": -0.4334795592731143,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "interact__firm_log_assets_lag1__x__macro_ten_year_two_year_spread_avg_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.42160831994290365,
+      "mean_coefficient": 0.42160831994290365,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "firm_log_assets_lag1",
+      "feature_group": "firm_base",
+      "mean_abs_coefficient": 0.40880885299341246,
+      "mean_coefficient": 0.40880885299341246,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "firm_company_minus_peer_revenue_growth_t_lag1",
+      "feature_group": "firm_base",
+      "mean_abs_coefficient": 0.3548696466921177,
+      "mean_coefficient": -0.35486964669211774,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "interact__firm_log_assets_lag1__x__macro_cpi_yoy_growth_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.3044526678368294,
+      "mean_coefficient": 0.3044526678368294,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "interact__firm_log_revenue_lag1__x__macro_unemployment_rate_avg_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.2960895485758266,
+      "mean_coefficient": 0.2960895485758266,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "interact__firm_log_revenue_lag1__x__macro_cpi_yoy_growth_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.2780787042839093,
+      "mean_coefficient": -0.2780787042839093,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "firm_rd_intensity_lag1",
+      "feature_group": "firm_base",
+      "mean_abs_coefficient": 0.24245660334358507,
+      "mean_coefficient": 0.24245660334358504,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "interact__firm_rd_intensity_lag1__x__macro_unemployment_rate_avg_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.2336054350870659,
+      "mean_coefficient": -0.23360543508706588,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "interact__firm_log_assets_lag1__x__macro_fed_funds_rate_avg_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.21781753343224822,
+      "mean_coefficient": 0.21781753343224824,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "firm_financial_feature_count_lag1",
+      "feature_group": "firm_base",
+      "mean_abs_coefficient": 0.21016775640124327,
+      "mean_coefficient": 0.21016775640124327,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "interact__firm_revenue_growth_t_lag1__x__macro_unemployment_rate_avg_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.20516322205126114,
+      "mean_coefficient": 0.2051632220512612,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "interact__firm_revenue_growth_t_lag1__x__macro_fed_funds_rate_avg_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.20191419473522967,
+      "mean_coefficient": 0.20191419473522965,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "interact__firm_gross_margin_lag1__x__macro_ten_year_two_year_spread_avg_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.18552207240456856,
+      "mean_coefficient": 0.18552207240456858,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "firm_share_based_compensation_lag1",
+      "feature_group": "firm_base",
+      "mean_abs_coefficient": 0.1805151380484823,
+      "mean_coefficient": 0.18051513804848227,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "firm_asset_growth_lag1",
+      "feature_group": "firm_base",
+      "mean_abs_coefficient": 0.18045423882173411,
+      "mean_coefficient": 0.18045423882173411,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "firm_asset_turnover_lag1",
+      "feature_group": "firm_base",
+      "mean_abs_coefficient": 0.17583694792139268,
+      "mean_coefficient": -0.1758369479213927,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "macro_ten_year_two_year_spread_avg_lag1",
+      "feature_group": "macro_base",
+      "mean_abs_coefficient": 0.17182253266385336,
+      "mean_coefficient": 0.17182253266385336,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "interact__firm_log_revenue_lag1__x__macro_real_gdp_yoy_growth_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.16825955595139366,
+      "mean_coefficient": -0.1236389628942125,
+      "sign_consistency": 0.8
+    },
+    {
+      "feature": "firm_debt_to_assets_lag1",
+      "feature_group": "firm_base",
+      "mean_abs_coefficient": 0.16774763056487002,
+      "mean_coefficient": 0.16774763056487002,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "interact__firm_revenue_growth_t_lag1__x__macro_ten_year_two_year_spread_avg_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.16457786485100862,
+      "mean_coefficient": 0.16457786485100862,
+      "sign_consistency": 1.0
+    },
+    {
+      "feature": "interact__firm_log_revenue_lag1__x__macro_recession_any_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.1624652118697441,
+      "mean_coefficient": 0.10928577989124356,
+      "sign_consistency": 0.6666666666666666
+    },
+    {
+      "feature": "interact__firm_current_ratio_lag1__x__macro_real_gdp_yoy_growth_lag1",
+      "feature_group": "firm_x_macro_interaction",
+      "mean_abs_coefficient": 0.1560313021330965,
+      "mean_coefficient": 0.1560313021330965,
+      "sign_consistency": 1.0
+    }
+  ],
+  "unique_ciks": 6643
+}
