@@ -1,0 +1,15 @@
+{
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "hgb_max_iter": 300,
+  "logistic_c": 1.0,
+  "min_train_years": 3,
+  "output_dir": "experiments/experiment_5_temporal_validation",
+  "random_seed": 2026,
+  "rolling_windows": [
+    3,
+    5
+  ],
+  "target_column": "target_primary_industry_relative_growth",
+  "winsorize_lower": 0.01,
+  "winsorize_upper": 0.99
+}
