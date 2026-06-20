@@ -1,0 +1,10 @@
+{
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "min_train_years": 3,
+  "output_dir": "experiments/experiment_6_temporal_model_zoo",
+  "random_seed": 2026,
+  "target_column": "target_primary_industry_relative_growth",
+  "temporal_method": "expanding_window",
+  "winsorize_lower": 0.01,
+  "winsorize_upper": 0.99
+}

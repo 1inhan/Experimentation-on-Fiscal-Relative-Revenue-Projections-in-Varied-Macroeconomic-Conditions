@@ -1,0 +1,175 @@
+{
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "experiment": "experiment_6_temporal_model_zoo",
+  "model_metrics": [
+    {
+      "accuracy": 0.6362039225707532,
+      "auc": 0.6921383355185815,
+      "balanced_accuracy": 0.6362039225707532,
+      "method": "expanding_window",
+      "model": "hgb_conservative",
+      "precision_outperform": 0.6355544252288912,
+      "recall_outperform": 0.6385996294640005
+    },
+    {
+      "accuracy": 0.6371302625694755,
+      "auc": 0.6902810843987188,
+      "balanced_accuracy": 0.6371302625694755,
+      "method": "expanding_window",
+      "model": "hgb_default",
+      "precision_outperform": 0.6382252559726962,
+      "recall_outperform": 0.6331693605059733
+    },
+    {
+      "accuracy": 0.634574841883345,
+      "auc": 0.6900065578873128,
+      "balanced_accuracy": 0.634574841883345,
+      "method": "expanding_window",
+      "model": "random_forest",
+      "precision_outperform": 0.6328770579701003,
+      "recall_outperform": 0.6409633935986712
+    },
+    {
+      "accuracy": 0.6307417108541493,
+      "auc": 0.6859362141741291,
+      "balanced_accuracy": 0.6307417108541493,
+      "method": "expanding_window",
+      "model": "average_probability_ensemble",
+      "precision_outperform": 0.6345231052389404,
+      "recall_outperform": 0.6166868970804319
+    },
+    {
+      "accuracy": 0.6241615025873635,
+      "auc": 0.6724657204489516,
+      "balanced_accuracy": 0.6241615025873635,
+      "method": "expanding_window",
+      "model": "extra_trees",
+      "precision_outperform": 0.6216893118777784,
+      "recall_outperform": 0.634319299814732
+    },
+    {
+      "accuracy": 0.5887689260844566,
+      "auc": 0.6210272839318285,
+      "balanced_accuracy": 0.5887689260844566,
+      "method": "expanding_window",
+      "model": "mlp_neural_net",
+      "precision_outperform": 0.6059958806926539,
+      "recall_outperform": 0.5075065482655082
+    },
+    {
+      "accuracy": 0.5478502523477927,
+      "auc": 0.5648473731406292,
+      "balanced_accuracy": 0.5478502523477928,
+      "method": "expanding_window",
+      "model": "logistic_l2",
+      "precision_outperform": 0.5457712050843314,
+      "recall_outperform": 0.5705615536957772
+    }
+  ],
+  "output_dir": "experiments/experiment_6_temporal_model_zoo",
+  "outputs": {
+    "confidence_slices": "experiments/experiment_6_temporal_model_zoo/confidence_slices.csv",
+    "confidence_slices_by_year": "experiments/experiment_6_temporal_model_zoo/confidence_slices_by_year.csv",
+    "experiment_config": "experiments/experiment_6_temporal_model_zoo/experiment_config.json",
+    "feature_metadata_by_split": "experiments/experiment_6_temporal_model_zoo/feature_metadata_by_split.json",
+    "metrics_by_industry": "experiments/experiment_6_temporal_model_zoo/metrics_by_industry.csv",
+    "metrics_by_model": "experiments/experiment_6_temporal_model_zoo/metrics_by_model.csv",
+    "metrics_by_split": "experiments/experiment_6_temporal_model_zoo/metrics_by_split.csv",
+    "metrics_by_year": "experiments/experiment_6_temporal_model_zoo/metrics_by_year.csv",
+    "predictions": "experiments/experiment_6_temporal_model_zoo/classification_predictions.csv",
+    "summary": "experiments/experiment_6_temporal_model_zoo/summary.json"
+  },
+  "prediction_years": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "rows": 37737,
+  "split_count": 11,
+  "target_column": "target_primary_industry_relative_growth",
+  "temporal_method": "expanding_window",
+  "top10_confidence_slices": [
+    {
+      "actual_outperform_rate": 0.8131587352283616,
+      "mean_predicted_probability": 0.7163873429316502,
+      "method": "expanding_window",
+      "min_predicted_probability": 0.6630689083166763,
+      "model": "random_forest",
+      "selected_unique_company_years": 3131,
+      "selected_validation_observations": 3131,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8074097732353881,
+      "mean_predicted_probability": 0.8047755859753465,
+      "method": "expanding_window",
+      "min_predicted_probability": 0.7476381285592255,
+      "model": "hgb_conservative",
+      "selected_unique_company_years": 3131,
+      "selected_validation_observations": 3131,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.7975087831363782,
+      "mean_predicted_probability": 0.8111199021487732,
+      "method": "expanding_window",
+      "min_predicted_probability": 0.7514702844778056,
+      "model": "hgb_default",
+      "selected_unique_company_years": 3131,
+      "selected_validation_observations": 3131,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.790482274033855,
+      "mean_predicted_probability": 0.7304101995482019,
+      "method": "expanding_window",
+      "min_predicted_probability": 0.6766299232286034,
+      "model": "average_probability_ensemble",
+      "selected_unique_company_years": 3131,
+      "selected_validation_observations": 3131,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.777387416160971,
+      "mean_predicted_probability": 0.6588951555578282,
+      "method": "expanding_window",
+      "min_predicted_probability": 0.6205085154681415,
+      "model": "extra_trees",
+      "selected_unique_company_years": 3131,
+      "selected_validation_observations": 3131,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.693708080485468,
+      "mean_predicted_probability": 0.8824343363366296,
+      "method": "expanding_window",
+      "min_predicted_probability": 0.7951828219751482,
+      "model": "mlp_neural_net",
+      "selected_unique_company_years": 3131,
+      "selected_validation_observations": 3131,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.613222612583839,
+      "mean_predicted_probability": 0.8764195445354943,
+      "method": "expanding_window",
+      "min_predicted_probability": 0.7760465553600241,
+      "model": "logistic_l2",
+      "selected_unique_company_years": 3131,
+      "selected_validation_observations": 3131,
+      "slice": "top_10pct_predicted_probability"
+    }
+  ],
+  "unique_ciks": 6643
+}
