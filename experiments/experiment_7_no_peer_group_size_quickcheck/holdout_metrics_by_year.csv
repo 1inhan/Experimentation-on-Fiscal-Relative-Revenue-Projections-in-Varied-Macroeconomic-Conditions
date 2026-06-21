@@ -1,0 +1,2 @@
+prediction_year,repetition,fold,model,rows,accuracy,balanced_accuracy,precision_outperform,recall_outperform,auc,positive_rate_actual,positive_rate_predicted,walk_forward_test_year,prediction_kind,historical_train_start_year,historical_train_end_year,train_rows
+2021,0,2021,hgb_walk_forward_pooled_cv,2880,0.5954861111111112,0.5954453037139347,0.6007380073800738,0.5660639777468707,0.641568318997529,0.49930555555555556,0.4704861111111111,2021,future_holdout,2011,2020,25875

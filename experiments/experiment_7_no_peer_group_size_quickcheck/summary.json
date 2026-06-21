@@ -1,0 +1,84 @@
+{
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "design": {
+    "final_test": "refit HGB on full historical pool and test next prediction year",
+    "historical_pool": "all prediction_year rows before the holdout test year",
+    "inner_validation": "pooled repeated stratified k-fold CV inside historical pool",
+    "k_folds": 5,
+    "repetitions": 3,
+    "unit": "company-year rows treated as independent observations"
+  },
+  "experiment": "experiment_7_walk_forward_pooled_cv",
+  "output_dir": "experiments/experiment_7_no_peer_group_size_quickcheck",
+  "outputs": {
+    "cv_confidence_slices": "experiments/experiment_7_no_peer_group_size_quickcheck/cv_confidence_slices.csv",
+    "cv_metrics_by_fold": "experiments/experiment_7_no_peer_group_size_quickcheck/cv_metrics_by_fold.csv",
+    "cv_predictions": "experiments/experiment_7_no_peer_group_size_quickcheck/cv_predictions.csv",
+    "cv_vs_holdout_confidence": "experiments/experiment_7_no_peer_group_size_quickcheck/cv_vs_holdout_confidence.csv",
+    "cv_vs_holdout_metrics": "experiments/experiment_7_no_peer_group_size_quickcheck/cv_vs_holdout_metrics.csv",
+    "experiment_config": "experiments/experiment_7_no_peer_group_size_quickcheck/experiment_config.json",
+    "feature_metadata_by_test_year": "experiments/experiment_7_no_peer_group_size_quickcheck/feature_metadata_by_test_year.json",
+    "holdout_confidence_slices": "experiments/experiment_7_no_peer_group_size_quickcheck/holdout_confidence_slices.csv",
+    "holdout_metrics_by_year": "experiments/experiment_7_no_peer_group_size_quickcheck/holdout_metrics_by_year.csv",
+    "holdout_predictions": "experiments/experiment_7_no_peer_group_size_quickcheck/holdout_predictions.csv",
+    "summary": "experiments/experiment_7_no_peer_group_size_quickcheck/summary.json",
+    "walk_forward_splits": "experiments/experiment_7_no_peer_group_size_quickcheck/walk_forward_splits.csv"
+  },
+  "overall_cv_vs_holdout": {
+    "mean_cv_accuracy": 0.6459645732689211,
+    "mean_cv_auc": 0.7059145796197484,
+    "mean_cv_balanced_accuracy": 0.6459626367033793,
+    "mean_cv_precision_outperform": 0.6502626630005545,
+    "mean_cv_recall_outperform": 0.6315681403126021,
+    "mean_holdout_accuracy": 0.5954861111111112,
+    "mean_holdout_auc": 0.641568318997529,
+    "mean_holdout_balanced_accuracy": 0.5954453037139347,
+    "mean_holdout_minus_cv_accuracy": -0.050478462157809934,
+    "mean_holdout_minus_cv_auc": -0.06434626062221938,
+    "mean_holdout_minus_cv_balanced_accuracy": -0.05051733298944461,
+    "mean_holdout_minus_cv_precision_outperform": -0.049524655620480695,
+    "mean_holdout_minus_cv_recall_outperform": -0.06550416256573144,
+    "mean_holdout_precision_outperform": 0.6007380073800738,
+    "mean_holdout_recall_outperform": 0.5660639777468707
+  },
+  "rows": 37737,
+  "target_column": "target_primary_industry_relative_growth",
+  "test_years": [
+    2021
+  ],
+  "top10_confidence_cv_vs_holdout": [
+    {
+      "cv_actual_outperform_rate": 0.8402679376529693,
+      "cv_mean_predicted_probability": 0.7908369354732783,
+      "holdout_actual_outperform_rate": 0.7708333333333334,
+      "holdout_mean_predicted_probability": 0.7918945913547109,
+      "holdout_minus_cv_actual_outperform_rate": -0.06943460431963588,
+      "holdout_minus_cv_mean_predicted_probability": 0.0010576558814325843,
+      "model": "hgb_walk_forward_pooled_cv",
+      "slice": "top_10pct_predicted_probability",
+      "walk_forward_test_year": 2021
+    }
+  ],
+  "unique_ciks": 6643,
+  "yearly_cv_vs_holdout": [
+    {
+      "cv_mean_accuracy": 0.6459645732689211,
+      "cv_mean_auc": 0.7059145796197484,
+      "cv_mean_balanced_accuracy": 0.6459626367033793,
+      "cv_mean_precision_outperform": 0.6502626630005545,
+      "cv_mean_recall_outperform": 0.6315681403126021,
+      "holdout_accuracy": 0.5954861111111112,
+      "holdout_auc": 0.641568318997529,
+      "holdout_balanced_accuracy": 0.5954453037139347,
+      "holdout_minus_cv_accuracy": -0.050478462157809934,
+      "holdout_minus_cv_auc": -0.06434626062221938,
+      "holdout_minus_cv_balanced_accuracy": -0.05051733298944461,
+      "holdout_minus_cv_precision_outperform": -0.049524655620480695,
+      "holdout_minus_cv_recall_outperform": -0.06550416256573144,
+      "holdout_precision_outperform": 0.6007380073800738,
+      "holdout_recall_outperform": 0.5660639777468707,
+      "model": "hgb_walk_forward_pooled_cv",
+      "walk_forward_test_year": 2021
+    }
+  ]
+}
