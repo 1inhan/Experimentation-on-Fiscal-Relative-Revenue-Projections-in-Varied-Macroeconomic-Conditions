@@ -14,12 +14,13 @@ The strongest practical finding so far is that the model is better framed as a *
 
 | Backtest | Rows | Accuracy | AUC | Top-10% precision |
 |---|---:|---:|---:|---:|
-| Exp7 walk-forward, 2016-2024 | 25,249 | 63.36% | 68.71% | 81.66% |
-| Exp7 walk-forward, 2021-2024 | 11,862 | 62.20% | 67.18% | 78.60% |
+| Exp7 walk-forward, 2016-2024 | 25,249 | 63.36% | 68.76% | 82.79% |
+| Exp7 walk-forward, 2021-2024 | 11,862 | 62.20% | 67.34% | 79.80% |
 
 The report below explains the full methodology, experiment sequence, negative results, and open hypotheses:
 
 - [Consultation Report](docs/CONSULTATION_REPORT.md)
+- [Experiment 7 Methodology and Consultation Report](docs/EXP7_METHODOLOGY_AND_CONSULTATION_REPORT.md)
 
 ## Data Sources
 
