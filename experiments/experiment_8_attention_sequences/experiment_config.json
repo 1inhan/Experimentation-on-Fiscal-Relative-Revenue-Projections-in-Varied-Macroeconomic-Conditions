@@ -1,0 +1,18 @@
+{
+  "batch_size": 256,
+  "d_model": 64,
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "dropout": 0.15,
+  "epochs": 25,
+  "hidden_dim": 64,
+  "learning_rate": 0.001,
+  "max_sequence_length": 5,
+  "min_train_years": 3,
+  "output_dir": "experiments/experiment_8_attention_sequences",
+  "patience": 6,
+  "random_seed": 2026,
+  "target_column": "target_primary_industry_relative_growth",
+  "weight_decay": 0.0001,
+  "winsorize_lower": 0.01,
+  "winsorize_upper": 0.99
+}

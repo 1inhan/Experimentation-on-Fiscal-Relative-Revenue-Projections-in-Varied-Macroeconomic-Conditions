@@ -1,0 +1,2 @@
+model,method,validation_observations,unique_company_years,accuracy,balanced_accuracy,precision_outperform,recall_outperform,auc,actual_outperform_rate,predicted_outperform_rate
+temporal_attention_sequence,expanding_company_sequence,31306,31306,0.5989267233118252,0.5989267233118252,0.5836800864631181,0.6900274707723759,0.6472935206555901,0.5,0.5911007474605507

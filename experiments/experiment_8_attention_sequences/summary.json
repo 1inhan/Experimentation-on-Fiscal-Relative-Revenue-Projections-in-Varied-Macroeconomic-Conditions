@@ -1,0 +1,85 @@
+{
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "design": {
+    "history_rule": "sequence includes same-CIK rows with prediction_year <= the row prediction_year, capped at max_sequence_length",
+    "latest_state_skip": "classifier receives both attention-pooled history and latest available company-year representation",
+    "max_sequence_length": 5,
+    "model": "single-head learned temporal attention pooling followed by a neural classifier",
+    "unit": "one company-year prediction row with a padded sequence of prior same-CIK feature rows",
+    "validation": "expanding walk-forward; each test year is predicted from earlier prediction years only"
+  },
+  "experiment": "experiment_8_attention_sequences",
+  "metrics_by_model": [
+    {
+      "accuracy": 0.5989267233118252,
+      "actual_outperform_rate": 0.5,
+      "auc": 0.6472935206555901,
+      "balanced_accuracy": 0.5989267233118252,
+      "method": "expanding_company_sequence",
+      "model": "temporal_attention_sequence",
+      "precision_outperform": 0.5836800864631181,
+      "predicted_outperform_rate": 0.5911007474605507,
+      "recall_outperform": 0.6900274707723759,
+      "unique_company_years": 31306,
+      "validation_observations": 31306
+    }
+  ],
+  "output_dir": "experiments/experiment_8_attention_sequences",
+  "outputs": {
+    "attention_weight_summary": "experiments/experiment_8_attention_sequences/attention_weight_summary.csv",
+    "confidence_slices": "experiments/experiment_8_attention_sequences/confidence_slices.csv",
+    "confidence_slices_by_year": "experiments/experiment_8_attention_sequences/confidence_slices_by_year.csv",
+    "experiment_config": "experiments/experiment_8_attention_sequences/experiment_config.json",
+    "feature_metadata_by_split": "experiments/experiment_8_attention_sequences/feature_metadata_by_split.json",
+    "metrics_by_industry": "experiments/experiment_8_attention_sequences/metrics_by_industry.csv",
+    "metrics_by_model": "experiments/experiment_8_attention_sequences/metrics_by_model.csv",
+    "metrics_by_split": "experiments/experiment_8_attention_sequences/metrics_by_split.csv",
+    "metrics_by_year": "experiments/experiment_8_attention_sequences/metrics_by_year.csv",
+    "predictions": "experiments/experiment_8_attention_sequences/classification_predictions.csv",
+    "summary": "experiments/experiment_8_attention_sequences/summary.json"
+  },
+  "prediction_years": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "rows": 37737,
+  "target_column": "target_primary_industry_relative_growth",
+  "test_years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "top10_confidence": [
+    {
+      "actual_outperform_rate": 0.7508783136378154,
+      "mean_predicted_probability": 0.9055375456809998,
+      "method": "expanding_company_sequence",
+      "min_predicted_probability": 0.8314986824989319,
+      "model": "temporal_attention_sequence",
+      "selected_unique_company_years": 3131,
+      "selected_validation_observations": 3131,
+      "slice": "top_10pct_predicted_probability"
+    }
+  ],
+  "unique_ciks": 6643
+}
