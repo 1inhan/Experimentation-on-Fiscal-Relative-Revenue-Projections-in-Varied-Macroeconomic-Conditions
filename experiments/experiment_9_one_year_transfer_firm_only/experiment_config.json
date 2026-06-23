@@ -1,0 +1,12 @@
+{
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "end_test_year": 2024,
+  "hgb_max_iter": 300,
+  "include_industry_dummies": true,
+  "output_dir": "experiments/experiment_9_one_year_transfer_firm_only",
+  "random_seed": 2026,
+  "start_test_year": 2012,
+  "target_column": "target_primary_industry_relative_growth",
+  "winsorize_lower": 0.01,
+  "winsorize_upper": 0.99
+}

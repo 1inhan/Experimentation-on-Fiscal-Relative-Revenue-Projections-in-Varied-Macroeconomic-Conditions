@@ -1,0 +1,14 @@
+method,train_prediction_year,test_prediction_year,train_rows,test_rows
+one_year_transfer_firm_only,2011,2012,574,2792
+one_year_transfer_firm_only,2012,2013,2792,3065
+one_year_transfer_firm_only,2013,2014,3065,3067
+one_year_transfer_firm_only,2014,2015,3067,2990
+one_year_transfer_firm_only,2015,2016,2990,2760
+one_year_transfer_firm_only,2016,2017,2760,2674
+one_year_transfer_firm_only,2017,2018,2674,2394
+one_year_transfer_firm_only,2018,2019,2394,2729
+one_year_transfer_firm_only,2019,2020,2729,2830
+one_year_transfer_firm_only,2020,2021,2830,2880
+one_year_transfer_firm_only,2021,2022,2880,3152
+one_year_transfer_firm_only,2022,2023,3152,2942
+one_year_transfer_firm_only,2023,2024,2942,2888
