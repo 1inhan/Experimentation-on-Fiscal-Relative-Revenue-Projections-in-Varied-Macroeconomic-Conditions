@@ -1,0 +1,2 @@
+model,method,validation_observations,unique_company_years,accuracy,balanced_accuracy,precision_outperform,recall_outperform,auc,actual_outperform_rate,predicted_outperform_rate
+hgb_ema_dirichlet_macro,expanding_walk_forward_ema_dirichlet,11862,11862,0.6212274489967965,0.6212269795080883,0.621049092131809,0.6226192482723748,0.6738633694970801,0.5001686056314281,0.5014331478671388

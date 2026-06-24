@@ -1,0 +1,22 @@
+{
+  "alphas": [
+    0.25,
+    0.4,
+    0.55,
+    0.7
+  ],
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "dirichlet_strength": 80.0,
+  "end_test_year": 2024,
+  "hgb_max_iter": 120,
+  "max_history_years": 5,
+  "min_train_years": 3,
+  "output_dir": "experiments/experiment_10_ema_dirichlet_replacement_all_firm_with_current_only",
+  "perturbations_per_alpha": 1,
+  "random_seed": 2026,
+  "selection_metric": "top10_precision",
+  "start_test_year": 2021,
+  "target_column": "target_primary_industry_relative_growth",
+  "winsorize_lower": 0.01,
+  "winsorize_upper": 0.99
+}
