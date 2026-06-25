@@ -1,0 +1,3 @@
+model,method,validation_observations,unique_company_years,accuracy,balanced_accuracy,precision_outperform,recall_outperform,auc,actual_outperform_rate,predicted_outperform_rate
+transformer_encoder_fft_sequence,expanding_company_transformer,11862,11862,0.5798347664812005,0.5798556984658932,0.5913378248315688,0.5177818978594303,0.6080324857689411,0.5001686056314281,0.437953127634463
+transformer_encoder_sequence,expanding_company_transformer,11862,11862,0.5806777946383409,0.5806984992959983,0.5921583701710552,0.5192988370133154,0.6162532975964783,0.5001686056314281,0.43862755016017535

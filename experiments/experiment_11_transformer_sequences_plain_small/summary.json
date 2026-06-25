@@ -1,0 +1,48 @@
+{
+  "design": "company-history TransformerEncoder with CLS token; second model adds FFT magnitude summaries",
+  "experiment": "experiment_11_transformer_sequences",
+  "metrics_by_model": [
+    {
+      "accuracy": 0.5806777946383409,
+      "actual_outperform_rate": 0.5001686056314281,
+      "auc": 0.6162532975964783,
+      "balanced_accuracy": 0.5806984992959983,
+      "method": "expanding_company_transformer",
+      "model": "transformer_encoder_sequence",
+      "precision_outperform": 0.5921583701710552,
+      "predicted_outperform_rate": 0.43862755016017535,
+      "recall_outperform": 0.5192988370133154,
+      "unique_company_years": 11862,
+      "validation_observations": 11862
+    }
+  ],
+  "outputs": {
+    "confidence_slices": "experiments/experiment_11_transformer_sequences_plain_small/confidence_slices.csv",
+    "confidence_slices_by_year": "experiments/experiment_11_transformer_sequences_plain_small/confidence_slices_by_year.csv",
+    "experiment_config": "experiments/experiment_11_transformer_sequences_plain_small/experiment_config.json",
+    "feature_metadata": "experiments/experiment_11_transformer_sequences_plain_small/feature_metadata_by_split.json",
+    "metrics_by_model": "experiments/experiment_11_transformer_sequences_plain_small/metrics_by_model.csv",
+    "metrics_by_split": "experiments/experiment_11_transformer_sequences_plain_small/metrics_by_split.csv",
+    "metrics_by_year": "experiments/experiment_11_transformer_sequences_plain_small/metrics_by_year.csv",
+    "predictions": "experiments/experiment_11_transformer_sequences_plain_small/classification_predictions.csv",
+    "summary": "experiments/experiment_11_transformer_sequences_plain_small/summary.json"
+  },
+  "test_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "top10_confidence": [
+    {
+      "actual_outperform_rate": 0.6958719460825611,
+      "mean_predicted_probability": 0.8156735301017761,
+      "method": "expanding_company_transformer",
+      "min_predicted_probability": 0.7260502576828003,
+      "model": "transformer_encoder_sequence",
+      "selected_unique_company_years": 1187,
+      "selected_validation_observations": 1187,
+      "slice": "top_10pct_predicted_probability"
+    }
+  ]
+}
