@@ -1,0 +1,72 @@
+{
+  "design": "Exp7-style HGB with recency-weighted training rows; half-life selected by inner walk-forward validation",
+  "experiment": "experiment_12_transfer_gap_weighting",
+  "metrics_by_model": [
+    {
+      "accuracy": 0.6206373292867982,
+      "actual_outperform_rate": 0.5001686056314281,
+      "auc": 0.6685529311300641,
+      "balanced_accuracy": 0.6206391055320989,
+      "method": "expanding_transfer_gap_weighting",
+      "model": "hgb_recency_weighted_selected",
+      "precision_outperform": 0.6220821264269892,
+      "predicted_outperform_rate": 0.4947732254257292,
+      "recall_outperform": 0.6153716500927018,
+      "unique_company_years": 11862,
+      "validation_observations": 11862
+    },
+    {
+      "accuracy": 0.6233350193896476,
+      "actual_outperform_rate": 0.5001686056314281,
+      "auc": 0.6708762550225992,
+      "balanced_accuracy": 0.6233376487775721,
+      "method": "expanding_transfer_gap_weighting",
+      "model": "hgb_unweighted_expanding_reference",
+      "precision_outperform": 0.6254495632813838,
+      "predicted_outperform_rate": 0.49224414095430785,
+      "recall_outperform": 0.6155401988875779,
+      "unique_company_years": 11862,
+      "validation_observations": 11862
+    }
+  ],
+  "outputs": {
+    "confidence_slices": "experiments/experiment_12_transfer_gap_weighting/confidence_slices.csv",
+    "confidence_slices_by_year": "experiments/experiment_12_transfer_gap_weighting/confidence_slices_by_year.csv",
+    "experiment_config": "experiments/experiment_12_transfer_gap_weighting/experiment_config.json",
+    "inner_selection_diagnostics": "experiments/experiment_12_transfer_gap_weighting/inner_selection_diagnostics.csv",
+    "metrics_by_model": "experiments/experiment_12_transfer_gap_weighting/metrics_by_model.csv",
+    "metrics_by_split": "experiments/experiment_12_transfer_gap_weighting/metrics_by_split.csv",
+    "metrics_by_year": "experiments/experiment_12_transfer_gap_weighting/metrics_by_year.csv",
+    "predictions": "experiments/experiment_12_transfer_gap_weighting/classification_predictions.csv",
+    "selected_half_lives": "experiments/experiment_12_transfer_gap_weighting/selected_half_lives_by_year.csv",
+    "summary": "experiments/experiment_12_transfer_gap_weighting/summary.json"
+  },
+  "test_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "top10_confidence": [
+    {
+      "actual_outperform_rate": 0.7716933445661331,
+      "mean_predicted_probability": 0.8048892969581054,
+      "method": "expanding_transfer_gap_weighting",
+      "min_predicted_probability": 0.7397284521643945,
+      "model": "hgb_recency_weighted_selected",
+      "selected_unique_company_years": 1187,
+      "selected_validation_observations": 1187,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.7801179443976411,
+      "mean_predicted_probability": 0.7979780341873823,
+      "method": "expanding_transfer_gap_weighting",
+      "min_predicted_probability": 0.734663575220458,
+      "model": "hgb_unweighted_expanding_reference",
+      "selected_unique_company_years": 1187,
+      "selected_validation_observations": 1187,
+      "slice": "top_10pct_predicted_probability"
+    }
+  ]
+}

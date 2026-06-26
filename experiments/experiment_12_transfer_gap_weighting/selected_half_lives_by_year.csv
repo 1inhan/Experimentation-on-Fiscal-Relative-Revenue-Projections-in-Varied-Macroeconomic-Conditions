@@ -1,0 +1,5 @@
+test_year,selected_half_life,selection_metric,selection_score,inner_validation_years
+2021,5.0,top10_precision,0.8370068535704579,"[2018, 2019, 2020]"
+2022,unweighted,top10_precision,0.8120676070101865,"[2019, 2020, 2021]"
+2023,unweighted,top10_precision,0.7801250002070774,"[2020, 2021, 2022]"
+2024,unweighted,top10_precision,0.7746110356226211,"[2021, 2022, 2023]"
