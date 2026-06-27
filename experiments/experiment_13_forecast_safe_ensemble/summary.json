@@ -1,0 +1,191 @@
+{
+  "config": {
+    "end_test_year": 2024,
+    "exp12_predictions": "experiments/experiment_12_transfer_gap_weighting/classification_predictions.csv",
+    "exp5_predictions": "experiments/experiment_5_temporal_validation/classification_predictions.csv",
+    "exp7_predictions": "experiments/experiment_7_walk_forward_pooled_cv_full_history/holdout_predictions.csv",
+    "exp9_predictions": "experiments/experiment_9_one_year_transfer_firm_only/classification_predictions.csv",
+    "export_dir": "export",
+    "min_meta_train_years": 2,
+    "output_dir": "experiments/experiment_13_forecast_safe_ensemble",
+    "random_seed": 2026,
+    "start_test_year": 2016
+  },
+  "design": "Clean forecast-safe ensemble over two conceptually distinct future-holdout macro models. For each test year, ensemble weights and logistic stacker are learned only from earlier holdout years.",
+  "experiment": "experiment_13_forecast_safe_ensemble",
+  "metrics_by_model": [
+    {
+      "accuracy": 0.6427101200686106,
+      "actual_outperform_rate": 0.5005145797598628,
+      "auc": 0.6951446214854372,
+      "balanced_accuracy": 0.6427635828017082,
+      "model": "ensemble_equal_mean",
+      "panel": "clean_macro_only_2023_2024",
+      "precision_outperform": 0.6597780329123613,
+      "predicted_outperform_rate": 0.44819897084048027,
+      "recall_outperform": 0.590815627141878,
+      "unique_company_years": 5830,
+      "validation_observations": 5830
+    },
+    {
+      "accuracy": 0.6428816466552315,
+      "actual_outperform_rate": 0.5005145797598628,
+      "auc": 0.6951476813111495,
+      "balanced_accuracy": 0.6429352860984114,
+      "model": "ensemble_prior_logloss_weighted",
+      "panel": "clean_macro_only_2023_2024",
+      "precision_outperform": 0.6600306278713629,
+      "predicted_outperform_rate": 0.4480274442538594,
+      "recall_outperform": 0.590815627141878,
+      "unique_company_years": 5830,
+      "validation_observations": 5830
+    },
+    {
+      "accuracy": 0.6425385934819897,
+      "actual_outperform_rate": 0.5005145797598628,
+      "auc": 0.6951452099134586,
+      "balanced_accuracy": 0.6425922325618179,
+      "model": "ensemble_prior_top10_weighted",
+      "panel": "clean_macro_only_2023_2024",
+      "precision_outperform": 0.6596477794793262,
+      "predicted_outperform_rate": 0.4480274442538594,
+      "recall_outperform": 0.5904729266620973,
+      "unique_company_years": 5830,
+      "validation_observations": 5830
+    },
+    {
+      "accuracy": 0.641852487135506,
+      "actual_outperform_rate": 0.5005145797598628,
+      "auc": 0.6953364490204792,
+      "balanced_accuracy": 0.6418549322507514,
+      "model": "ensemble_rank_average",
+      "panel": "clean_macro_only_2023_2024",
+      "precision_outperform": 0.6430048242591316,
+      "predicted_outperform_rate": 0.49777015437392796,
+      "recall_outperform": 0.6394790952707334,
+      "unique_company_years": 5830,
+      "validation_observations": 5830
+    },
+    {
+      "accuracy": 0.6411663807890223,
+      "actual_outperform_rate": 0.5005145797598628,
+      "auc": 0.6923936027988462,
+      "balanced_accuracy": 0.6412037778020472,
+      "model": "full_history_macro_model",
+      "panel": "clean_macro_only_2023_2024",
+      "precision_outperform": 0.6527366863905325,
+      "predicted_outperform_rate": 0.4638078902229846,
+      "recall_outperform": 0.6048663468128855,
+      "unique_company_years": 5830,
+      "validation_observations": 5830
+    },
+    {
+      "accuracy": 0.637392795883362,
+      "actual_outperform_rate": 0.5005145797598628,
+      "auc": 0.6916568909158012,
+      "balanced_accuracy": 0.6374570212173022,
+      "model": "recency_weighted_macro_model",
+      "panel": "clean_macro_only_2023_2024",
+      "precision_outperform": 0.6575235109717869,
+      "predicted_outperform_rate": 0.4377358490566038,
+      "recall_outperform": 0.5750514050719671,
+      "unique_company_years": 5830,
+      "validation_observations": 5830
+    },
+    {
+      "accuracy": 0.6363636363636364,
+      "actual_outperform_rate": 0.5005145797598628,
+      "auc": 0.6950141081502459,
+      "balanced_accuracy": 0.6364734049363934,
+      "model": "stacker_logistic_prior_years",
+      "panel": "clean_macro_only_2023_2024",
+      "precision_outperform": 0.6739319965126417,
+      "predicted_outperform_rate": 0.3934819897084048,
+      "recall_outperform": 0.5298149417409185,
+      "unique_company_years": 5830,
+      "validation_observations": 5830
+    }
+  ],
+  "models_by_top10_precision": [
+    {
+      "actual_outperform_rate": 0.8353344768439108,
+      "mean_predicted_probability": 0.7970080201306295,
+      "min_predicted_probability": 0.7208128968699467,
+      "model": "full_history_macro_model",
+      "panel": "clean_macro_only_2023_2024",
+      "selected_unique_company_years": 583,
+      "selected_validation_observations": 583,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8319039451114922,
+      "mean_predicted_probability": 0.9467265598449603,
+      "min_predicted_probability": 0.8959487534626038,
+      "model": "ensemble_rank_average",
+      "panel": "clean_macro_only_2023_2024",
+      "selected_unique_company_years": 583,
+      "selected_validation_observations": 583,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8250428816466552,
+      "mean_predicted_probability": 0.7664920086778553,
+      "min_predicted_probability": 0.6942902251653625,
+      "model": "recency_weighted_macro_model",
+      "panel": "clean_macro_only_2023_2024",
+      "selected_unique_company_years": 583,
+      "selected_validation_observations": 583,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.823327615780446,
+      "mean_predicted_probability": 0.7790431611188693,
+      "min_predicted_probability": 0.7050246781024664,
+      "model": "ensemble_prior_top10_weighted",
+      "panel": "clean_macro_only_2023_2024",
+      "selected_unique_company_years": 583,
+      "selected_validation_observations": 583,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.823327615780446,
+      "mean_predicted_probability": 0.7211324506777167,
+      "min_predicted_probability": 0.6617132596381493,
+      "model": "stacker_logistic_prior_years",
+      "panel": "clean_macro_only_2023_2024",
+      "selected_unique_company_years": 583,
+      "selected_validation_observations": 583,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8198970840480274,
+      "mean_predicted_probability": 0.7783835474703409,
+      "min_predicted_probability": 0.7044205840104513,
+      "model": "ensemble_equal_mean",
+      "panel": "clean_macro_only_2023_2024",
+      "selected_unique_company_years": 583,
+      "selected_validation_observations": 583,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8198970840480274,
+      "mean_predicted_probability": 0.7784095479213073,
+      "min_predicted_probability": 0.7044444404954135,
+      "model": "ensemble_prior_logloss_weighted",
+      "panel": "clean_macro_only_2023_2024",
+      "selected_unique_company_years": 583,
+      "selected_validation_observations": 583,
+      "slice": "top_10pct_predicted_probability"
+    }
+  ],
+  "outputs": {
+    "aligned_components": "experiments/experiment_13_forecast_safe_ensemble/aligned_components.csv",
+    "confidence_slices": "experiments/experiment_13_forecast_safe_ensemble/confidence_slices.csv",
+    "ensemble_predictions": "experiments/experiment_13_forecast_safe_ensemble/ensemble_predictions.csv",
+    "experiment_config": "experiments/experiment_13_forecast_safe_ensemble/experiment_config.json",
+    "metrics_by_model": "experiments/experiment_13_forecast_safe_ensemble/metrics_by_model.csv",
+    "metrics_by_year": "experiments/experiment_13_forecast_safe_ensemble/metrics_by_year.csv",
+    "summary": "experiments/experiment_13_forecast_safe_ensemble/summary.json",
+    "weights_by_year": "experiments/experiment_13_forecast_safe_ensemble/weights_by_year.csv"
+  }
+}

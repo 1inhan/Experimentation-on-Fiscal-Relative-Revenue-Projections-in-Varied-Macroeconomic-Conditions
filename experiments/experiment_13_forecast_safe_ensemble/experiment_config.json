@@ -1,0 +1,12 @@
+{
+  "end_test_year": 2024,
+  "exp12_predictions": "experiments/experiment_12_transfer_gap_weighting/classification_predictions.csv",
+  "exp5_predictions": "experiments/experiment_5_temporal_validation/classification_predictions.csv",
+  "exp7_predictions": "experiments/experiment_7_walk_forward_pooled_cv_full_history/holdout_predictions.csv",
+  "exp9_predictions": "experiments/experiment_9_one_year_transfer_firm_only/classification_predictions.csv",
+  "export_dir": "export",
+  "min_meta_train_years": 2,
+  "output_dir": "experiments/experiment_13_forecast_safe_ensemble",
+  "random_seed": 2026,
+  "start_test_year": 2016
+}
