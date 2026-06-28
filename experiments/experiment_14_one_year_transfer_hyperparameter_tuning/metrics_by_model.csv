@@ -1,0 +1,3 @@
+model,method,validation_observations,unique_company_years,accuracy,balanced_accuracy,precision_outperform,recall_outperform,auc,actual_outperform_rate,predicted_outperform_rate
+hgb_one_year_transfer_default,one_year_transfer_firm_only,31306,31306,0.6248961860346259,0.6248961860346259,0.6239381260301763,0.6287612598223983,0.6755385799487413,0.5,0.5038650737877723
+hgb_one_year_transfer_tuned,one_year_transfer_hyperparameter_tuned,31306,31306,0.6262377818948445,0.6262377818948445,0.6265206812652068,0.6251197853446624,0.6762459101259621,0.5,0.4988820034498179

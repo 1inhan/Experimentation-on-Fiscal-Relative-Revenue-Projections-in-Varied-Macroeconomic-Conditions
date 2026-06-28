@@ -1,0 +1,308 @@
+{
+  "config": {
+    "baseline_predictions_path": "experiments/experiment_9_one_year_transfer_firm_only/classification_predictions.csv",
+    "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+    "end_test_year": 2024,
+    "export_dir": "export",
+    "include_industry_dummies": true,
+    "min_tuning_validation_years": 2,
+    "output_dir": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning",
+    "random_seed": 2026,
+    "selection_metric": "top10_precision",
+    "start_test_year": 2014,
+    "target_column": "target_primary_industry_relative_growth",
+    "winsorize_lower": 0.01,
+    "winsorize_upper": 0.99
+  },
+  "design": "Forecast-safe hyperparameter tuning for Exp9. For each test year, candidate HGB settings are selected using only earlier one-year-transfer validation years; final fit uses only the immediately previous year.",
+  "experiment": "experiment_14_one_year_transfer_hyperparameter_tuning",
+  "metrics_by_model": [
+    {
+      "accuracy": 0.6248961860346259,
+      "actual_outperform_rate": 0.5,
+      "auc": 0.6755385799487413,
+      "balanced_accuracy": 0.6248961860346259,
+      "method": "one_year_transfer_firm_only",
+      "model": "hgb_one_year_transfer_default",
+      "precision_outperform": 0.6239381260301763,
+      "predicted_outperform_rate": 0.5038650737877723,
+      "recall_outperform": 0.6287612598223983,
+      "unique_company_years": 31306,
+      "validation_observations": 31306
+    },
+    {
+      "accuracy": 0.6262377818948445,
+      "actual_outperform_rate": 0.5,
+      "auc": 0.6762459101259621,
+      "balanced_accuracy": 0.6262377818948445,
+      "method": "one_year_transfer_hyperparameter_tuned",
+      "model": "hgb_one_year_transfer_tuned",
+      "precision_outperform": 0.6265206812652068,
+      "predicted_outperform_rate": 0.4988820034498179,
+      "recall_outperform": 0.6251197853446624,
+      "unique_company_years": 31306,
+      "validation_observations": 31306
+    }
+  ],
+  "outputs": {
+    "baseline_vs_tuned_predictions": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning/baseline_vs_tuned_predictions.csv",
+    "candidate_diagnostics": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning/candidate_diagnostics.csv",
+    "confidence_slices": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning/confidence_slices.csv",
+    "confidence_slices_by_year": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning/confidence_slices_by_year.csv",
+    "experiment_config": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning/experiment_config.json",
+    "feature_metadata": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning/feature_metadata.json",
+    "metrics_by_industry": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning/metrics_by_industry.csv",
+    "metrics_by_model": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning/metrics_by_model.csv",
+    "metrics_by_split": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning/metrics_by_split.csv",
+    "metrics_by_year": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning/metrics_by_year.csv",
+    "predictions": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning/classification_predictions.csv",
+    "selected_hyperparameters": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning/selected_hyperparameters_by_year.csv",
+    "summary": "experiments/experiment_14_one_year_transfer_hyperparameter_tuning/summary.json"
+  },
+  "selected_hyperparameters": [
+    {
+      "l2_regularization": 0.1,
+      "learning_rate": 0.08,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "selection_metric": "top10_precision",
+      "selection_score": 0.7035946952070731,
+      "test_year": 2014,
+      "tuning_validation_years": [
+        2012,
+        2013
+      ]
+    },
+    {
+      "l2_regularization": 1.0,
+      "learning_rate": 0.03,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "selection_metric": "top10_precision",
+      "selection_score": 0.7399837133550489,
+      "test_year": 2015,
+      "tuning_validation_years": [
+        2012,
+        2013,
+        2014
+      ]
+    },
+    {
+      "l2_regularization": 1.0,
+      "learning_rate": 0.08,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "selection_metric": "top10_precision",
+      "selection_score": 0.7534056829730247,
+      "test_year": 2016,
+      "tuning_validation_years": [
+        2012,
+        2013,
+        2014,
+        2015
+      ]
+    },
+    {
+      "l2_regularization": 1.0,
+      "learning_rate": 0.08,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "selection_metric": "top10_precision",
+      "selection_score": 0.7693912130450864,
+      "test_year": 2017,
+      "tuning_validation_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016
+      ]
+    },
+    {
+      "l2_regularization": 1.0,
+      "learning_rate": 0.08,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "selection_metric": "top10_precision",
+      "selection_score": 0.7767314835077213,
+      "test_year": 2018,
+      "tuning_validation_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017
+      ]
+    },
+    {
+      "l2_regularization": 1.0,
+      "learning_rate": 0.08,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "selection_metric": "top10_precision",
+      "selection_score": 0.7800555572923324,
+      "test_year": 2019,
+      "tuning_validation_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ]
+    },
+    {
+      "l2_regularization": 1.0,
+      "learning_rate": 0.08,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "selection_metric": "top10_precision",
+      "selection_score": 0.7814497115318899,
+      "test_year": 2020,
+      "tuning_validation_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+      ]
+    },
+    {
+      "l2_regularization": 1.0,
+      "learning_rate": 0.08,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "selection_metric": "top10_precision",
+      "selection_score": 0.7817833321194342,
+      "test_year": 2021,
+      "tuning_validation_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ]
+    },
+    {
+      "l2_regularization": 0.1,
+      "learning_rate": 0.03,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "selection_metric": "top10_precision",
+      "selection_score": 0.7774438837813393,
+      "test_year": 2022,
+      "tuning_validation_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ]
+    },
+    {
+      "l2_regularization": 0.1,
+      "learning_rate": 0.03,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "selection_metric": "top10_precision",
+      "selection_score": 0.7729351762799287,
+      "test_year": 2023,
+      "tuning_validation_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ]
+    },
+    {
+      "l2_regularization": 1.0,
+      "learning_rate": 0.03,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "selection_metric": "top10_precision",
+      "selection_score": 0.7727255205969028,
+      "test_year": 2024,
+      "tuning_validation_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ]
+    }
+  ],
+  "test_years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "top10_confidence": [
+    {
+      "actual_outperform_rate": 0.786649632705206,
+      "mean_predicted_probability": 0.8218723825198668,
+      "method": "one_year_transfer_firm_only",
+      "min_predicted_probability": 0.7654264664494465,
+      "model": "hgb_one_year_transfer_default",
+      "selected_unique_company_years": 3131,
+      "selected_validation_observations": 3131,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.7786649632705206,
+      "mean_predicted_probability": 0.8128956473460721,
+      "method": "one_year_transfer_hyperparameter_tuned",
+      "min_predicted_probability": 0.7539188697552419,
+      "model": "hgb_one_year_transfer_tuned",
+      "selected_unique_company_years": 3131,
+      "selected_validation_observations": 3131,
+      "slice": "top_10pct_predicted_probability"
+    }
+  ]
+}
