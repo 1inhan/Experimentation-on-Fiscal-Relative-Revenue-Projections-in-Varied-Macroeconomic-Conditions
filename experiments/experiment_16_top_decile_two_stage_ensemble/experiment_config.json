@@ -1,0 +1,16 @@
+{
+  "candidate_shares": [
+    0.3,
+    0.4,
+    0.5
+  ],
+  "end_test_year": 2024,
+  "export_dir": "export",
+  "full_history_predictions": "experiments/experiment_7_walk_forward_pooled_cv_full_history/holdout_predictions.csv",
+  "min_meta_train_years": 2,
+  "model_zoo_predictions": "experiments/experiment_6_temporal_model_zoo/classification_predictions.csv",
+  "output_dir": "experiments/experiment_16_top_decile_two_stage_ensemble",
+  "random_seed": 2026,
+  "start_test_year": 2016,
+  "top_decile_weight_multiplier": 12.0
+}
