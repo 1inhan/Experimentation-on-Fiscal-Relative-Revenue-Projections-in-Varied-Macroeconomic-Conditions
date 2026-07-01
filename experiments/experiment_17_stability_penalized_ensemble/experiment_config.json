@@ -1,0 +1,13 @@
+{
+  "end_test_year": 2024,
+  "export_dir": "export",
+  "full_history_predictions": "experiments/experiment_7_walk_forward_pooled_cv_full_history/holdout_predictions.csv",
+  "min_meta_train_years": 2,
+  "model_zoo_predictions": "experiments/experiment_6_temporal_model_zoo/classification_predictions.csv",
+  "n_random_weight_vectors": 3000,
+  "output_dir": "experiments/experiment_17_stability_penalized_ensemble",
+  "random_seed": 2026,
+  "stability_penalty": 0.75,
+  "start_test_year": 2016,
+  "worst_year_penalty": 0.75
+}
