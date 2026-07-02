@@ -1,0 +1,93 @@
+{
+  "config": {
+    "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+    "end_test_year": 2024,
+    "export_dir": "export",
+    "min_train_years": 3,
+    "output_dir": "experiments/experiment_18_hgb_regularization_grid_recent",
+    "random_seed": 2026,
+    "start_test_year": 2021,
+    "target_column": "target_primary_industry_relative_growth",
+    "winsorize_lower": 0.01,
+    "winsorize_upper": 0.99
+  },
+  "design": "Exp7-style expanding walk-forward HGB retrained with stronger regularization settings.",
+  "experiment": "experiment_18_hgb_regularization_grid",
+  "metrics_by_model": [
+    {
+      "accuracy": 0.6178553363682348,
+      "actual_outperform_rate": 0.5001686056314281,
+      "auc": 0.6691639027440761,
+      "balanced_accuracy": 0.6178494652022641,
+      "model": "hgb_exp7_like",
+      "precision_outperform": 0.6140436624307593,
+      "predicted_outperform_rate": 0.5174506828528073,
+      "recall_outperform": 0.6352604078880836,
+      "unique_company_years": 11862,
+      "validation_observations": 11862
+    },
+    {
+      "accuracy": 0.6243466531782161,
+      "actual_outperform_rate": 0.5001686056314281,
+      "auc": 0.6695523979086532,
+      "balanced_accuracy": 0.6243537174276753,
+      "model": "hgb_moderately_regularized",
+      "precision_outperform": 0.6299489706141123,
+      "predicted_outperform_rate": 0.47909290170291685,
+      "recall_outperform": 0.6034046856564975,
+      "unique_company_years": 11862,
+      "validation_observations": 11862
+    },
+    {
+      "accuracy": 0.6187826673410892,
+      "actual_outperform_rate": 0.5001686056314281,
+      "auc": 0.6634024563435452,
+      "balanced_accuracy": 0.6187857510571539,
+      "model": "hgb_strongly_regularized",
+      "precision_outperform": 0.621157478962734,
+      "predicted_outperform_rate": 0.49089529590288317,
+      "recall_outperform": 0.6096409910669138,
+      "unique_company_years": 11862,
+      "validation_observations": 11862
+    }
+  ],
+  "models_by_top10_precision": [
+    {
+      "actual_outperform_rate": 0.7742207245155855,
+      "mean_predicted_probability": 0.81478599528092,
+      "min_predicted_probability": 0.7524415141983086,
+      "model": "hgb_exp7_like",
+      "selected_unique_company_years": 1187,
+      "selected_validation_observations": 1187,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.7683235046335299,
+      "mean_predicted_probability": 0.7883858311413212,
+      "min_predicted_probability": 0.7265297440202942,
+      "model": "hgb_moderately_regularized",
+      "selected_unique_company_years": 1187,
+      "selected_validation_observations": 1187,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.7565290648694187,
+      "mean_predicted_probability": 0.7773752361081261,
+      "min_predicted_probability": 0.7250925245625753,
+      "model": "hgb_strongly_regularized",
+      "selected_unique_company_years": 1187,
+      "selected_validation_observations": 1187,
+      "slice": "top_10pct_predicted_probability"
+    }
+  ],
+  "outputs": {
+    "confidence_slices": "experiments/experiment_18_hgb_regularization_grid_recent/confidence_slices.csv",
+    "confidence_slices_by_year": "experiments/experiment_18_hgb_regularization_grid_recent/confidence_slices_by_year.csv",
+    "experiment_config": "experiments/experiment_18_hgb_regularization_grid_recent/experiment_config.json",
+    "metrics_by_model": "experiments/experiment_18_hgb_regularization_grid_recent/metrics_by_model.csv",
+    "metrics_by_year": "experiments/experiment_18_hgb_regularization_grid_recent/metrics_by_year.csv",
+    "model_specs": "experiments/experiment_18_hgb_regularization_grid_recent/model_specs.json",
+    "predictions": "experiments/experiment_18_hgb_regularization_grid_recent/classification_predictions.csv",
+    "summary": "experiments/experiment_18_hgb_regularization_grid_recent/summary.json"
+  }
+}
