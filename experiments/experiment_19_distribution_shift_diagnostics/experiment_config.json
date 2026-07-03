@@ -1,0 +1,11 @@
+{
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "end_test_year": 2024,
+  "exp7_dir": "experiments/experiment_7_walk_forward_pooled_cv_full_history",
+  "export_dir": "export",
+  "min_train_years": 1,
+  "output_dir": "experiments/experiment_19_distribution_shift_diagnostics",
+  "size_column": "firm_log_revenue_lag1",
+  "start_test_year": 2012,
+  "target_column": "target_primary_industry_relative_growth"
+}

@@ -1,0 +1,297 @@
+{
+  "config": {
+    "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+    "end_test_year": 2024,
+    "exp7_dir": "experiments/experiment_7_walk_forward_pooled_cv_full_history",
+    "export_dir": "export",
+    "min_train_years": 1,
+    "output_dir": "experiments/experiment_19_distribution_shift_diagnostics",
+    "size_column": "firm_log_revenue_lag1",
+    "start_test_year": 2012,
+    "target_column": "target_primary_industry_relative_growth"
+  },
+  "design": "Distribution-shift diagnostics comparing each future holdout year to the prior-year training pool using JS divergence and numeric feature/macro shift metrics.",
+  "experiment": "experiment_19_distribution_shift_diagnostics",
+  "largest_shift_years": [
+    {
+      "composite_distribution_shift": 11.212039469585818,
+      "holdout_minus_cv_auc": 0.0369861508505514,
+      "holdout_minus_cv_top10_precision": 0.0569774567033251,
+      "holdout_top10_precision": 0.758957654723127,
+      "js_sic2": 0.011075862337197801,
+      "js_size_quartile": 0.00712038916433024,
+      "macro_mean_abs_z_shift": 1.7861950557532216,
+      "mean_abs_standardized_firm_shift": 54.22919481418826,
+      "prediction_year": 2013,
+      "top_shifted_firm_features": "firm_asset_growth_lag1:1641.51; firm_revenue_growth_t_lag1:622.36; firm_company_minus_peer_revenue_growth_t_lag1:599.82; firm_capex_intensity_lag1:2.45; firm_free_cash_flow_margin_lag1:-1.40; firm_operating_margin_lag1:-1.38; firm_liabilities_to_assets_lag1:1.36; firm_net_margin_lag1:-1.14",
+      "top_shifted_macro_features": "macro_ten_year_two_year_spread_avg_lag1:-7.05; macro_ppi_yoy_growth_lag1:-6.03; macro_ten_year_treasury_yield_avg_lag1:-3.90; macro_real_gdp_avg_lag1:2.81; macro_unemployment_rate_avg_lag1:-2.51; macro_real_gdp_end_lag1:2.15; macro_industrial_production_avg_lag1:2.12; macro_unemployment_rate_end_lag1:-1.77"
+    },
+    {
+      "composite_distribution_shift": 1.823638144788882,
+      "holdout_minus_cv_auc": 0.0203758356919862,
+      "holdout_minus_cv_top10_precision": -0.007828433961157,
+      "holdout_top10_precision": 0.8093645484949833,
+      "js_sic2": 0.0081299332515973,
+      "js_size_quartile": 0.00018679916090005695,
+      "macro_mean_abs_z_shift": 1.1659619763232316,
+      "mean_abs_standardized_firm_shift": 7.94262146833485,
+      "prediction_year": 2015,
+      "top_shifted_firm_features": "firm_debt_to_assets_lag1:210.50; firm_net_debt_to_assets_lag1:207.91; firm_sbc_intensity_lag1:1.19; firm_liabilities_to_assets_lag1:0.24; firm_equity_to_assets_lag1:-0.22; firm_cash_to_assets_lag1:0.06; firm_short_term_debt_lag1:-0.06; firm_financial_feature_count_lag1:0.04",
+      "top_shifted_macro_features": "macro_real_gdp_end_lag1:2.39; macro_unemployment_rate_avg_lag1:-2.38; macro_unemployment_rate_end_lag1:-2.28; macro_industrial_production_end_lag1:2.23; macro_real_gdp_avg_lag1:2.20; macro_industrial_production_avg_lag1:1.95; macro_ppi_yoy_growth_lag1:-1.81; macro_unemployment_rate_yoy_growth_lag1:-1.75"
+    },
+    {
+      "composite_distribution_shift": 1.2295387578284578,
+      "holdout_minus_cv_auc": -0.0121639619894431,
+      "holdout_minus_cv_top10_precision": -0.0079686209744013,
+      "holdout_top10_precision": 0.5642857142857143,
+      "js_sic2": 0.15854146922380966,
+      "js_size_quartile": 0.14133177299201827,
+      "macro_mean_abs_z_shift": NaN,
+      "mean_abs_standardized_firm_shift": 4.317078212330022,
+      "prediction_year": 2012,
+      "top_shifted_firm_features": "firm_operating_cash_flow_to_assets_lag1:-75.16; firm_equity_to_assets_lag1:-49.77; firm_asset_turnover_lag1:30.04; firm_sbc_intensity_lag1:10.13; firm_rd_intensity_lag1:7.02; firm_liabilities_to_assets_lag1:5.82; firm_operating_margin_lag1:-3.72; firm_net_margin_lag1:-3.69",
+      "top_shifted_macro_features": ""
+    },
+    {
+      "composite_distribution_shift": 0.8454856424277601,
+      "holdout_minus_cv_auc": -0.022666661838627,
+      "holdout_minus_cv_top10_precision": 0.0081751819648128,
+      "holdout_top10_precision": 0.8440677966101695,
+      "js_sic2": 0.019641868935878496,
+      "js_size_quartile": 0.0029333720929237738,
+      "macro_mean_abs_z_shift": 4.127260792133962,
+      "mean_abs_standardized_firm_shift": 0.07172886288191653,
+      "prediction_year": 2023,
+      "top_shifted_firm_features": "firm_basic_shares_lag1:0.73; firm_financial_feature_count_lag1:0.29; firm_log_assets_lag1:0.21; firm_share_based_compensation_lag1:0.18; firm_log_revenue_lag1:0.14; firm_long_term_debt_lag1:0.13; firm_current_liabilities_lag1:0.13; firm_rd_expense_lag1:0.13",
+      "top_shifted_macro_features": "macro_fed_funds_rate_yoy_growth_lag1:61.37; macro_ppi_avg_lag1:5.79; macro_fed_funds_rate_end_lag1:4.81; macro_ten_year_treasury_yield_yoy_growth_lag1:4.15; macro_ppi_end_lag1:4.04; macro_cpi_avg_lag1:3.34; macro_cpi_end_lag1:3.21; macro_ten_year_two_year_spread_yoy_growth_lag1:-2.90"
+    },
+    {
+      "composite_distribution_shift": 0.492785003945334,
+      "holdout_minus_cv_auc": -0.0663436314901764,
+      "holdout_minus_cv_top10_precision": -0.0839792033434955,
+      "holdout_top10_precision": 0.7638888888888888,
+      "js_sic2": 0.015835339729129677,
+      "js_size_quartile": 0.0002815805930660157,
+      "macro_mean_abs_z_shift": 2.3907841782820096,
+      "mean_abs_standardized_firm_shift": 0.05158596047149767,
+      "prediction_year": 2021,
+      "top_shifted_firm_features": "firm_sga_intensity_lag1:0.19; firm_cash_to_assets_lag1:0.18; firm_long_term_debt_lag1:0.16; firm_log_assets_lag1:0.16; firm_share_based_compensation_lag1:0.13; firm_total_debt_lag1:0.12; firm_net_debt_lag1:0.10; firm_current_liabilities_lag1:0.10",
+      "top_shifted_macro_features": "macro_unemployment_rate_yoy_growth_lag1:23.60; macro_real_gdp_yoy_growth_lag1:-5.38; macro_ten_year_treasury_yield_avg_lag1:-3.29; macro_ten_year_two_year_spread_yoy_growth_lag1:3.11; macro_ten_year_treasury_yield_end_lag1:-2.92; macro_cpi_end_lag1:1.97; macro_fed_funds_rate_yoy_growth_lag1:-1.93; macro_cpi_avg_lag1:1.89"
+    },
+    {
+      "composite_distribution_shift": 0.3895132833591262,
+      "holdout_minus_cv_auc": -0.0419354251152379,
+      "holdout_minus_cv_top10_precision": -0.0858292995350188,
+      "holdout_top10_precision": 0.7531645569620253,
+      "js_sic2": 0.018845269635372378,
+      "js_size_quartile": 0.0005445543627413261,
+      "macro_mean_abs_z_shift": 1.8184785813691047,
+      "mean_abs_standardized_firm_shift": 0.09779921244756262,
+      "prediction_year": 2022,
+      "top_shifted_firm_features": "firm_sga_intensity_lag1:1.73; firm_sbc_intensity_lag1:0.32; firm_cash_to_assets_lag1:0.25; firm_financial_feature_count_lag1:0.23; firm_log_assets_lag1:0.19; firm_share_based_compensation_lag1:0.16; firm_net_income_lag1:0.13; firm_long_term_debt_lag1:0.11",
+      "top_shifted_macro_features": "macro_cpi_yoy_growth_lag1:7.64; macro_ppi_end_lag1:7.20; macro_ppi_yoy_growth_lag1:5.09; macro_ppi_avg_lag1:4.22; macro_real_gdp_yoy_growth_lag1:3.10; macro_cpi_end_lag1:3.03; macro_cpi_avg_lag1:2.50; macro_real_gdp_end_lag1:2.13"
+    },
+    {
+      "composite_distribution_shift": 0.3648166285710517,
+      "holdout_minus_cv_auc": 0.0409253081841369,
+      "holdout_minus_cv_top10_precision": 0.0346120740578218,
+      "holdout_top10_precision": 0.8045602605863192,
+      "js_sic2": 0.00789808318729106,
+      "js_size_quartile": 0.0013747439229678548,
+      "macro_mean_abs_z_shift": 1.765700368461806,
+      "mean_abs_standardized_firm_shift": 0.04035671140031807,
+      "prediction_year": 2014,
+      "top_shifted_firm_features": "firm_liabilities_to_assets_lag1:0.48; firm_equity_to_assets_lag1:-0.36; firm_cash_to_assets_lag1:0.09; firm_log_revenue_lag1:-0.09; firm_log_assets_lag1:-0.08; firm_income_before_tax_lag1:0.07; firm_asset_turnover_lag1:0.05; firm_sga_expense_lag1:-0.05",
+      "top_shifted_macro_features": "macro_unemployment_rate_yoy_growth_lag1:-6.21; macro_ten_year_treasury_yield_yoy_growth_lag1:4.74; macro_ten_year_two_year_spread_yoy_growth_lag1:4.34; macro_real_gdp_end_lag1:2.99; macro_unemployment_rate_end_lag1:-2.66; macro_real_gdp_avg_lag1:2.18; macro_unemployment_rate_avg_lag1:-1.97; macro_industrial_production_end_lag1:1.89"
+    },
+    {
+      "composite_distribution_shift": 0.3257641159918723,
+      "holdout_minus_cv_auc": -0.0050755325358533,
+      "holdout_minus_cv_top10_precision": -0.0127169735292295,
+      "holdout_top10_precision": 0.8208333333333333,
+      "js_sic2": 0.01777178311853783,
+      "js_size_quartile": 0.0004339795345208124,
+      "macro_mean_abs_z_shift": 1.567787781330076,
+      "mean_abs_standardized_firm_shift": 0.03966346037549687,
+      "prediction_year": 2018,
+      "top_shifted_firm_features": "firm_long_term_debt_lag1:0.19; firm_net_debt_lag1:0.15; firm_share_based_compensation_lag1:0.12; firm_total_debt_lag1:0.12; firm_current_liabilities_lag1:0.10; firm_current_assets_lag1:0.09; firm_log_assets_lag1:0.08; firm_rd_expense_lag1:0.08",
+      "top_shifted_macro_features": "macro_fed_funds_rate_avg_lag1:7.89; macro_fed_funds_rate_end_lag1:6.85; macro_real_gdp_end_lag1:2.07; macro_cpi_end_lag1:2.03; macro_ten_year_two_year_spread_end_lag1:-2.03; macro_real_gdp_avg_lag1:1.94; macro_cpi_avg_lag1:1.78; macro_ten_year_two_year_spread_avg_lag1:-1.71"
+    },
+    {
+      "composite_distribution_shift": 0.31659831921840387,
+      "holdout_minus_cv_auc": -0.0005933902278765,
+      "holdout_minus_cv_top10_precision": 0.034617894135878,
+      "holdout_top10_precision": 0.8619402985074627,
+      "js_sic2": 0.010793428043932678,
+      "js_size_quartile": 0.00026636845196906516,
+      "macro_mean_abs_z_shift": 1.5428289528136354,
+      "mean_abs_standardized_firm_shift": 0.02690723299355759,
+      "prediction_year": 2017,
+      "top_shifted_firm_features": "firm_long_term_debt_lag1:0.16; firm_net_debt_lag1:0.14; firm_total_debt_lag1:0.09; firm_share_based_compensation_lag1:0.07; firm_financial_feature_count_lag1:0.06; firm_log_assets_lag1:0.06; firm_current_liabilities_lag1:0.06; firm_current_assets_lag1:0.05",
+      "top_shifted_macro_features": "macro_fed_funds_rate_avg_lag1:8.64; macro_fed_funds_rate_end_lag1:6.31; macro_ten_year_two_year_spread_avg_lag1:-2.32; macro_real_gdp_end_lag1:1.93; macro_real_gdp_avg_lag1:1.92; macro_cpi_end_lag1:1.75; macro_unemployment_rate_avg_lag1:-1.63; macro_ppi_avg_lag1:-1.51"
+    },
+    {
+      "composite_distribution_shift": 0.31141832972212163,
+      "holdout_minus_cv_auc": -0.0049819724262397,
+      "holdout_minus_cv_top10_precision": -0.0024362112133231,
+      "holdout_top10_precision": 0.8339100346020761,
+      "js_sic2": 0.019640432134294693,
+      "js_size_quartile": 0.0041320947106074,
+      "macro_mean_abs_z_shift": 1.4571264998316882,
+      "mean_abs_standardized_firm_shift": 0.07312194407934611,
+      "prediction_year": 2024,
+      "top_shifted_firm_features": "firm_interest_expense_lag1:0.31; firm_financial_feature_count_lag1:0.27; firm_log_assets_lag1:0.22; firm_gross_margin_lag1:-0.18; firm_share_based_compensation_lag1:0.17; firm_log_revenue_lag1:0.16; firm_long_term_debt_lag1:0.15; firm_current_liabilities_lag1:0.15",
+      "top_shifted_macro_features": "macro_fed_funds_rate_avg_lag1:5.75; macro_fed_funds_rate_end_lag1:3.72; macro_cpi_avg_lag1:2.91; macro_cpi_end_lag1:2.71; macro_ten_year_treasury_yield_avg_lag1:2.60; macro_ppi_avg_lag1:2.44; macro_ten_year_two_year_spread_avg_lag1:-2.21; macro_ppi_end_lag1:2.15"
+    }
+  ],
+  "outputs": {
+    "drift_by_year": "experiments/experiment_19_distribution_shift_diagnostics/drift_by_year.csv",
+    "drift_performance_correlations": "experiments/experiment_19_distribution_shift_diagnostics/drift_performance_correlations.csv",
+    "drift_with_exp7_performance": "experiments/experiment_19_distribution_shift_diagnostics/drift_with_exp7_performance.csv",
+    "experiment_config": "experiments/experiment_19_distribution_shift_diagnostics/experiment_config.json",
+    "largest_shift_years": "experiments/experiment_19_distribution_shift_diagnostics/largest_shift_years.csv",
+    "summary": "experiments/experiment_19_distribution_shift_diagnostics/summary.json"
+  },
+  "top_correlations": [
+    {
+      "drift_metric": "js_peer_group_size_quartile",
+      "n_years": 13,
+      "p_value": 0.0012750239017411194,
+      "performance_metric": "holdout_top10_precision",
+      "spearman_correlation": -0.7912087912087913
+    },
+    {
+      "drift_metric": "mean_abs_standardized_firm_shift",
+      "n_years": 13,
+      "p_value": 0.003326741383429984,
+      "performance_metric": "holdout_top10_precision",
+      "spearman_correlation": -0.7472527472527472
+    },
+    {
+      "drift_metric": "composite_distribution_shift",
+      "n_years": 13,
+      "p_value": 0.003326741383429984,
+      "performance_metric": "holdout_top10_precision",
+      "spearman_correlation": -0.7472527472527472
+    },
+    {
+      "drift_metric": "js_sic3",
+      "n_years": 13,
+      "p_value": 0.015348516732105476,
+      "performance_metric": "holdout_minus_cv_auc",
+      "spearman_correlation": -0.6538461538461539
+    },
+    {
+      "drift_metric": "max_abs_standardized_firm_shift",
+      "n_years": 13,
+      "p_value": 0.016536698804267263,
+      "performance_metric": "holdout_top10_precision",
+      "spearman_correlation": -0.6483516483516483
+    },
+    {
+      "drift_metric": "js_sic2",
+      "n_years": 13,
+      "p_value": 0.021988602409889653,
+      "performance_metric": "holdout_minus_cv_auc",
+      "spearman_correlation": -0.6263736263736264
+    },
+    {
+      "drift_metric": "macro_mean_abs_z_shift",
+      "n_years": 12,
+      "p_value": 0.09515736659412469,
+      "performance_metric": "holdout_top10_precision",
+      "spearman_correlation": -0.5034965034965035
+    },
+    {
+      "drift_metric": "js_feature_missingness_quartile",
+      "n_years": 13,
+      "p_value": 0.13286024415692976,
+      "performance_metric": "holdout_minus_cv_auc",
+      "spearman_correlation": -0.43956043956043955
+    },
+    {
+      "drift_metric": "macro_euclidean_z_distance",
+      "n_years": 12,
+      "p_value": 0.19933549461780894,
+      "performance_metric": "holdout_top10_precision",
+      "spearman_correlation": -0.39860139860139865
+    },
+    {
+      "drift_metric": "macro_euclidean_z_distance",
+      "n_years": 12,
+      "p_value": 0.2080634636953532,
+      "performance_metric": "holdout_minus_cv_auc",
+      "spearman_correlation": -0.3916083916083916
+    },
+    {
+      "drift_metric": "max_abs_standardized_firm_shift",
+      "n_years": 13,
+      "p_value": 0.20140608996104345,
+      "performance_metric": "holdout_minus_cv_auc",
+      "spearman_correlation": 0.37912087912087916
+    },
+    {
+      "drift_metric": "js_feature_missingness_quartile",
+      "n_years": 13,
+      "p_value": 0.2547064607541252,
+      "performance_metric": "holdout_minus_cv_top10_precision",
+      "spearman_correlation": -0.34065934065934067
+    },
+    {
+      "drift_metric": "macro_mean_abs_z_shift",
+      "n_years": 12,
+      "p_value": 0.2969041156887641,
+      "performance_metric": "holdout_minus_cv_auc",
+      "spearman_correlation": -0.32867132867132864
+    },
+    {
+      "drift_metric": "js_sic3",
+      "n_years": 13,
+      "p_value": 0.2798818688931399,
+      "performance_metric": "holdout_minus_cv_top10_precision",
+      "spearman_correlation": -0.32417582417582413
+    },
+    {
+      "drift_metric": "mean_abs_standardized_firm_shift",
+      "n_years": 13,
+      "p_value": 0.2885831614447202,
+      "performance_metric": "holdout_minus_cv_top10_precision",
+      "spearman_correlation": -0.3186813186813187
+    },
+    {
+      "drift_metric": "js_size_quartile",
+      "n_years": 13,
+      "p_value": 0.3249215884859752,
+      "performance_metric": "holdout_top10_precision",
+      "spearman_correlation": -0.2967032967032967
+    },
+    {
+      "drift_metric": "js_sic2",
+      "n_years": 13,
+      "p_value": 0.3249215884859752,
+      "performance_metric": "holdout_minus_cv_top10_precision",
+      "spearman_correlation": -0.2967032967032967
+    },
+    {
+      "drift_metric": "js_peer_group_size_quartile",
+      "n_years": 13,
+      "p_value": 0.3343858561975295,
+      "performance_metric": "holdout_minus_cv_top10_precision",
+      "spearman_correlation": -0.2912087912087912
+    },
+    {
+      "drift_metric": "macro_euclidean_z_distance",
+      "n_years": 12,
+      "p_value": 0.36625146058358227,
+      "performance_metric": "holdout_minus_cv_top10_precision",
+      "spearman_correlation": -0.2867132867132868
+    },
+    {
+      "drift_metric": "composite_distribution_shift",
+      "n_years": 13,
+      "p_value": 0.3839365166506743,
+      "performance_metric": "holdout_minus_cv_top10_precision",
+      "spearman_correlation": -0.26373626373626374
+    }
+  ]
+}
