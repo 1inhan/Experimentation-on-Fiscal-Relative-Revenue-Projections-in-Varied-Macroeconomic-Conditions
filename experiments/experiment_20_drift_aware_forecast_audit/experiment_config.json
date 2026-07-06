@@ -1,0 +1,17 @@
+{
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "end_test_year": 2024,
+  "export_dir": "export",
+  "hgb_max_iter": 300,
+  "macro_bandwidth": 1.5,
+  "max_weight": 8.0,
+  "min_train_years": 3,
+  "min_weight": 0.15,
+  "output_dir": "experiments/experiment_20_drift_aware_forecast_audit",
+  "profile_bandwidth": 2.0,
+  "random_seed": 2026,
+  "start_test_year": 2021,
+  "target_column": "target_primary_industry_relative_growth",
+  "winsorize_lower": 0.01,
+  "winsorize_upper": 0.99
+}

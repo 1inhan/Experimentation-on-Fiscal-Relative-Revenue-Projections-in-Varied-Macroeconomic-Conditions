@@ -1,0 +1,42 @@
+[
+  {
+    "firm_profile": 0.0,
+    "industry": 0.0,
+    "macro": 0.0,
+    "model": "hgb_unweighted_exp7_style",
+    "peer": 0.0,
+    "size": 0.0
+  },
+  {
+    "firm_profile": 0.0,
+    "industry": 0.6,
+    "macro": 0.0,
+    "model": "hgb_industry_size_peer_weighted",
+    "peer": 0.5,
+    "size": 0.4
+  },
+  {
+    "firm_profile": 1.0,
+    "industry": 0.0,
+    "macro": 0.0,
+    "model": "hgb_firm_profile_weighted",
+    "peer": 0.0,
+    "size": 0.0
+  },
+  {
+    "firm_profile": 0.0,
+    "industry": 0.0,
+    "macro": 1.0,
+    "model": "hgb_macro_similarity_weighted",
+    "peer": 0.0,
+    "size": 0.0
+  },
+  {
+    "firm_profile": 0.7,
+    "industry": 0.5,
+    "macro": 0.8,
+    "model": "hgb_full_drift_weighted",
+    "peer": 0.5,
+    "size": 0.3
+  }
+]

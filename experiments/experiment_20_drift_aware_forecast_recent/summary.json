@@ -1,0 +1,141 @@
+{
+  "config": {
+    "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+    "end_test_year": 2024,
+    "export_dir": "export",
+    "hgb_max_iter": 180,
+    "macro_bandwidth": 1.5,
+    "max_weight": 8.0,
+    "min_train_years": 3,
+    "min_weight": 0.15,
+    "output_dir": "experiments/experiment_20_drift_aware_forecast_recent",
+    "profile_bandwidth": 2.0,
+    "random_seed": 2026,
+    "start_test_year": 2021,
+    "target_column": "target_primary_industry_relative_growth",
+    "winsorize_lower": 0.01,
+    "winsorize_upper": 0.99
+  },
+  "design": "Exp7-style walk-forward HGB copies with covariate-shift importance weights. Training rows are reweighted to resemble the holdout feature distribution across industry, size, peer density, firm profiles, and macro conditions.",
+  "experiment": "experiment_20_drift_aware_forecast",
+  "metrics_by_model": [
+    {
+      "accuracy": 0.6186140617096612,
+      "actual_outperform_rate": 0.5001686056314281,
+      "auc": 0.6697054535186402,
+      "balanced_accuracy": 0.6186210684515346,
+      "model": "hgb_firm_profile_weighted",
+      "precision_outperform": 0.6239226033421285,
+      "predicted_outperform_rate": 0.47926150733434497,
+      "recall_outperform": 0.5978425754255857,
+      "unique_company_years": 11862,
+      "validation_observations": 11862
+    },
+    {
+      "accuracy": 0.620131512392514,
+      "actual_outperform_rate": 0.5001686056314281,
+      "auc": 0.6683026522314153,
+      "balanced_accuracy": 0.6201424992076444,
+      "model": "hgb_full_drift_weighted",
+      "precision_outperform": 0.6286744815148783,
+      "predicted_outperform_rate": 0.4674591131343787,
+      "recall_outperform": 0.5875610989381426,
+      "unique_company_years": 11862,
+      "validation_observations": 11862
+    },
+    {
+      "accuracy": 0.6199629067610858,
+      "actual_outperform_rate": 0.5001686056314281,
+      "auc": 0.6657038197125449,
+      "balanced_accuracy": 0.6199608167404402,
+      "model": "hgb_industry_size_peer_weighted",
+      "precision_outperform": 0.6186511240632806,
+      "predicted_outperform_rate": 0.5062384083628393,
+      "recall_outperform": 0.6261587729647733,
+      "unique_company_years": 11862,
+      "validation_observations": 11862
+    },
+    {
+      "accuracy": 0.6160006744225257,
+      "actual_outperform_rate": 0.5001686056314281,
+      "auc": 0.663382869546502,
+      "balanced_accuracy": 0.6159981575333963,
+      "model": "hgb_macro_similarity_weighted",
+      "precision_outperform": 0.6144518272425249,
+      "predicted_outperform_rate": 0.50750295059855,
+      "recall_outperform": 0.6234619922467555,
+      "unique_company_years": 11862,
+      "validation_observations": 11862
+    },
+    {
+      "accuracy": 0.6235036250210757,
+      "actual_outperform_rate": 0.5001686056314281,
+      "auc": 0.6696046483193434,
+      "balanced_accuracy": 0.6235073915426599,
+      "model": "hgb_unweighted_exp7_style",
+      "precision_outperform": 0.6264873254009312,
+      "predicted_outperform_rate": 0.48887202832574606,
+      "recall_outperform": 0.6123377717849318,
+      "unique_company_years": 11862,
+      "validation_observations": 11862
+    }
+  ],
+  "models_by_top10_precision": [
+    {
+      "actual_outperform_rate": 0.7801179443976411,
+      "mean_predicted_probability": 0.8067654153920488,
+      "min_predicted_probability": 0.7457552212935754,
+      "model": "hgb_firm_profile_weighted",
+      "selected_unique_company_years": 1187,
+      "selected_validation_observations": 1187,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.7792754844144903,
+      "mean_predicted_probability": 0.8027676921146566,
+      "min_predicted_probability": 0.7385208426384685,
+      "model": "hgb_full_drift_weighted",
+      "selected_unique_company_years": 1187,
+      "selected_validation_observations": 1187,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.7742207245155855,
+      "mean_predicted_probability": 0.8160028495983307,
+      "min_predicted_probability": 0.7493771364476838,
+      "model": "hgb_industry_size_peer_weighted",
+      "selected_unique_company_years": 1187,
+      "selected_validation_observations": 1187,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.7733782645324347,
+      "mean_predicted_probability": 0.8119591479992222,
+      "min_predicted_probability": 0.7481958297790511,
+      "model": "hgb_unweighted_exp7_style",
+      "selected_unique_company_years": 1187,
+      "selected_validation_observations": 1187,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.7607413647851727,
+      "mean_predicted_probability": 0.8076313626872919,
+      "min_predicted_probability": 0.7454975842531553,
+      "model": "hgb_macro_similarity_weighted",
+      "selected_unique_company_years": 1187,
+      "selected_validation_observations": 1187,
+      "slice": "top_10pct_predicted_probability"
+    }
+  ],
+  "outputs": {
+    "confidence_slices": "experiments/experiment_20_drift_aware_forecast_recent/confidence_slices.csv",
+    "confidence_slices_by_year": "experiments/experiment_20_drift_aware_forecast_recent/confidence_slices_by_year.csv",
+    "experiment_config": "experiments/experiment_20_drift_aware_forecast_recent/experiment_config.json",
+    "metrics_by_model": "experiments/experiment_20_drift_aware_forecast_recent/metrics_by_model.csv",
+    "metrics_by_year": "experiments/experiment_20_drift_aware_forecast_recent/metrics_by_year.csv",
+    "predictions": "experiments/experiment_20_drift_aware_forecast_recent/classification_predictions.csv",
+    "summary": "experiments/experiment_20_drift_aware_forecast_recent/summary.json",
+    "weight_diagnostics": "experiments/experiment_20_drift_aware_forecast_recent/weight_diagnostics.csv",
+    "weighting_specs": "experiments/experiment_20_drift_aware_forecast_recent/weighting_specs.json"
+  }
+}

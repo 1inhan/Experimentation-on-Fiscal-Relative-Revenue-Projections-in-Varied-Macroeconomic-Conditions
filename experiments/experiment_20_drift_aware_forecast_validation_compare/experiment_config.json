@@ -1,0 +1,20 @@
+{
+  "source": "one-off Exp20 internal CV validation for full drift weighted only",
+  "config": {
+    "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+    "output_dir": "experiments/experiment_20_drift_aware_forecast_validation_compare",
+    "export_dir": "export",
+    "target_column": "target_primary_industry_relative_growth",
+    "start_test_year": 2021,
+    "end_test_year": 2024,
+    "min_train_years": 3,
+    "random_seed": 2026,
+    "winsorize_lower": 0.01,
+    "winsorize_upper": 0.99,
+    "hgb_max_iter": 300,
+    "max_weight": 8.0,
+    "min_weight": 0.15,
+    "profile_bandwidth": 2.0,
+    "macro_bandwidth": 1.5
+  }
+}
