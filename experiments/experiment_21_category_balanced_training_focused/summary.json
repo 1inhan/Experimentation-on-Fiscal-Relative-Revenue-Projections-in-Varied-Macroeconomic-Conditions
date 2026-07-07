@@ -1,0 +1,55 @@
+{
+  "config": {
+    "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+    "end_test_year": 2024,
+    "export_dir": "export",
+    "hgb_max_iter": 300,
+    "k_folds": 5,
+    "max_weight": 8.0,
+    "min_group_size": 20,
+    "min_train_years": 3,
+    "min_weight": 0.2,
+    "model_names": [
+      "hgb_exp7_unweighted_audit",
+      "hgb_balanced_sic2_size_peer_class"
+    ],
+    "output_dir": "experiments/experiment_21_category_balanced_training_focused",
+    "random_seed": 2026,
+    "repetitions": 3,
+    "start_test_year": 2021,
+    "target_column": "target_primary_industry_relative_growth",
+    "winsorize_lower": 0.01,
+    "winsorize_upper": 0.99
+  },
+  "design": "Exp7 model architecture with group-balanced empirical risk. Training loss is reweighted so SIC/profile buckets do not dominate because they are common.",
+  "experiment": "experiment_21_category_balanced_training",
+  "outputs": {
+    "balance_specs": "experiments/experiment_21_category_balanced_training_focused/balance_specs.json",
+    "cv_confidence_slices": "experiments/experiment_21_category_balanced_training_focused/cv_confidence_slices.csv",
+    "cv_metrics_by_fold": "experiments/experiment_21_category_balanced_training_focused/cv_metrics_by_fold.csv",
+    "cv_metrics_by_year": "experiments/experiment_21_category_balanced_training_focused/cv_metrics_by_year.csv",
+    "cv_predictions": "experiments/experiment_21_category_balanced_training_focused/cv_predictions.csv",
+    "experiment_config": "experiments/experiment_21_category_balanced_training_focused/experiment_config.json",
+    "holdout_confidence_slices": "experiments/experiment_21_category_balanced_training_focused/holdout_confidence_slices.csv",
+    "holdout_metrics_by_year": "experiments/experiment_21_category_balanced_training_focused/holdout_metrics_by_year.csv",
+    "holdout_predictions": "experiments/experiment_21_category_balanced_training_focused/holdout_predictions.csv",
+    "split_rows": "experiments/experiment_21_category_balanced_training_focused/walk_forward_splits.csv",
+    "summary": "experiments/experiment_21_category_balanced_training_focused/summary.json",
+    "validation_vs_holdout_top10": "experiments/experiment_21_category_balanced_training_focused/validation_vs_holdout_top10.csv",
+    "weight_diagnostics": "experiments/experiment_21_category_balanced_training_focused/weight_diagnostics.csv"
+  },
+  "top10_validation_vs_testing": [
+    {
+      "model": "hgb_exp7_unweighted_audit",
+      "testing_holdout": 0.797979797979798,
+      "testing_minus_validation": -0.04133043322455143,
+      "validation_cv": 0.8393102312043494
+    },
+    {
+      "model": "hgb_balanced_sic2_size_peer_class",
+      "testing_holdout": 0.7382154882154882,
+      "testing_minus_validation": -0.06570015789357875,
+      "validation_cv": 0.803915646109067
+    }
+  ]
+}

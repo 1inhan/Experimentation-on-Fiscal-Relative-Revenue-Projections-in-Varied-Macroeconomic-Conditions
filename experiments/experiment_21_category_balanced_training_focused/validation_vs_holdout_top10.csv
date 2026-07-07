@@ -1,0 +1,3 @@
+model,testing_holdout,validation_cv,testing_minus_validation
+hgb_exp7_unweighted_audit,0.797979797979798,0.8393102312043494,-0.04133043322455143
+hgb_balanced_sic2_size_peer_class,0.7382154882154882,0.803915646109067,-0.06570015789357875

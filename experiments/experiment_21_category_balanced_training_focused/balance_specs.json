@@ -1,0 +1,46 @@
+[
+  {
+    "drop_sic2_main_effects": false,
+    "group_columns": [],
+    "include_target_class": false,
+    "model": "hgb_exp7_unweighted_audit"
+  },
+  {
+    "drop_sic2_main_effects": false,
+    "group_columns": [
+      "sic_2"
+    ],
+    "include_target_class": false,
+    "model": "hgb_balanced_sic2"
+  },
+  {
+    "drop_sic2_main_effects": false,
+    "group_columns": [
+      "sic_2",
+      "size_quartile",
+      "peer_size_quartile"
+    ],
+    "include_target_class": false,
+    "model": "hgb_balanced_sic2_size_peer"
+  },
+  {
+    "drop_sic2_main_effects": false,
+    "group_columns": [
+      "sic_2",
+      "size_quartile",
+      "peer_size_quartile"
+    ],
+    "include_target_class": true,
+    "model": "hgb_balanced_sic2_size_peer_class"
+  },
+  {
+    "drop_sic2_main_effects": true,
+    "group_columns": [
+      "sic_2",
+      "size_quartile",
+      "peer_size_quartile"
+    ],
+    "include_target_class": false,
+    "model": "hgb_balanced_profile_no_sic2_main"
+  }
+]
