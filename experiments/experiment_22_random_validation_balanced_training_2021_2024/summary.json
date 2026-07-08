@@ -1,0 +1,79 @@
+{
+  "config": {
+    "balance_quantile": 0.5,
+    "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+    "end_test_year": 2024,
+    "hgb_max_iter": 220,
+    "k_folds": 5,
+    "min_group_size": 40,
+    "min_train_years": 3,
+    "output_dir": "experiments/experiment_22_random_validation_balanced_training_2021_2024",
+    "random_seed": 2026,
+    "repetitions": 3,
+    "start_test_year": 2021,
+    "target_column": "target_primary_industry_relative_growth",
+    "winsorize_lower": 0.01,
+    "winsorize_upper": 0.99
+  },
+  "design": "Exp7 architecture with random validation folds, while each training fold is downsample-balanced by industry/outcome profile groups. Validation is deliberately not stratified to mirror training proportions.",
+  "experiment": "experiment_22_random_validation_balanced_training",
+  "outputs": {
+    "cv_confidence_slices": "experiments/experiment_22_random_validation_balanced_training_2021_2024/cv_confidence_slices.csv",
+    "cv_metrics_by_fold": "experiments/experiment_22_random_validation_balanced_training_2021_2024/cv_metrics_by_fold.csv",
+    "cv_metrics_by_year": "experiments/experiment_22_random_validation_balanced_training_2021_2024/cv_metrics_by_year.csv",
+    "cv_predictions": "experiments/experiment_22_random_validation_balanced_training_2021_2024/cv_predictions.csv",
+    "cv_vs_holdout_confidence": "experiments/experiment_22_random_validation_balanced_training_2021_2024/cv_vs_holdout_confidence.csv",
+    "experiment_config": "experiments/experiment_22_random_validation_balanced_training_2021_2024/experiment_config.json",
+    "holdout_confidence_slices": "experiments/experiment_22_random_validation_balanced_training_2021_2024/holdout_confidence_slices.csv",
+    "holdout_metrics_by_year": "experiments/experiment_22_random_validation_balanced_training_2021_2024/holdout_metrics_by_year.csv",
+    "holdout_predictions": "experiments/experiment_22_random_validation_balanced_training_2021_2024/holdout_predictions.csv",
+    "sampling_diagnostics": "experiments/experiment_22_random_validation_balanced_training_2021_2024/sampling_diagnostics.csv",
+    "summary": "experiments/experiment_22_random_validation_balanced_training_2021_2024/summary.json"
+  },
+  "top10_cv_vs_holdout": [
+    {
+      "cv_actual_outperform_rate": 0.8120571943836146,
+      "cv_mean_predicted_probability": 0.799913954506767,
+      "holdout_actual_outperform_rate": 0.7465277777777778,
+      "holdout_mean_predicted_probability": 0.8166702851063101,
+      "holdout_minus_cv_actual_outperform_rate": -0.06552941660583678,
+      "holdout_minus_cv_mean_predicted_probability": 0.016756330599543068,
+      "model": "hgb_random_validation_balanced_training",
+      "slice": "top_10pct_predicted_probability",
+      "walk_forward_test_year": 2021
+    },
+    {
+      "cv_actual_outperform_rate": 0.8013214327112553,
+      "cv_mean_predicted_probability": 0.7960699916326274,
+      "holdout_actual_outperform_rate": 0.7088607594936709,
+      "holdout_mean_predicted_probability": 0.8117419067853402,
+      "holdout_minus_cv_actual_outperform_rate": -0.09246067321758444,
+      "holdout_minus_cv_mean_predicted_probability": 0.015671915152712823,
+      "model": "hgb_random_validation_balanced_training",
+      "slice": "top_10pct_predicted_probability",
+      "walk_forward_test_year": 2022
+    },
+    {
+      "cv_actual_outperform_rate": 0.8083150527525331,
+      "cv_mean_predicted_probability": 0.7940017531452251,
+      "holdout_actual_outperform_rate": 0.7559322033898305,
+      "holdout_mean_predicted_probability": 0.7132546123998427,
+      "holdout_minus_cv_actual_outperform_rate": -0.052382849362702655,
+      "holdout_minus_cv_mean_predicted_probability": -0.08074714074538247,
+      "model": "hgb_random_validation_balanced_training",
+      "slice": "top_10pct_predicted_probability",
+      "walk_forward_test_year": 2023
+    },
+    {
+      "cv_actual_outperform_rate": 0.8101386896221904,
+      "cv_mean_predicted_probability": 0.7971511239014804,
+      "holdout_actual_outperform_rate": 0.7716262975778547,
+      "holdout_mean_predicted_probability": 0.7431043417841066,
+      "holdout_minus_cv_actual_outperform_rate": -0.03851239204433565,
+      "holdout_minus_cv_mean_predicted_probability": -0.05404678211737379,
+      "model": "hgb_random_validation_balanced_training",
+      "slice": "top_10pct_predicted_probability",
+      "walk_forward_test_year": 2024
+    }
+  ]
+}

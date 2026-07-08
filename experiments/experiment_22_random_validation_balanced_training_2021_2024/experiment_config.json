@@ -1,0 +1,16 @@
+{
+  "balance_quantile": 0.5,
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "end_test_year": 2024,
+  "hgb_max_iter": 220,
+  "k_folds": 5,
+  "min_group_size": 40,
+  "min_train_years": 3,
+  "output_dir": "experiments/experiment_22_random_validation_balanced_training_2021_2024",
+  "random_seed": 2026,
+  "repetitions": 3,
+  "start_test_year": 2021,
+  "target_column": "target_primary_industry_relative_growth",
+  "winsorize_lower": 0.01,
+  "winsorize_upper": 0.99
+}
