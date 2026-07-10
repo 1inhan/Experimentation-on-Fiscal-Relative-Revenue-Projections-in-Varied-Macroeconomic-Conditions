@@ -1,0 +1,137 @@
+{
+  "config": {
+    "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+    "end_test_year": 2024,
+    "exp7_predictions": "experiments/experiment_7_walk_forward_pooled_cv_full_history/holdout_predictions.csv",
+    "export_dir": "export",
+    "macro_distance_bandwidth": 3.0,
+    "max_correction": 0.18,
+    "min_meta_train_years": 2,
+    "output_dir": "experiments/experiment_24_regime_residual_corrector",
+    "random_seed": 2026,
+    "start_test_year": 2018
+  },
+  "design": "Forecast-safe residual-correction ensemble on top of Exp7 HGB. For each future year, residual models are trained only on prior forecast-year errors and gated by macro-regime distance.",
+  "experiment": "experiment_24_regime_residual_corrector",
+  "metrics_by_model": [
+    {
+      "accuracy": 0.6263941458491042,
+      "actual_outperform_rate": 0.5001261670451678,
+      "auc": 0.6800636266530018,
+      "balanced_accuracy": 0.6263931415042296,
+      "model": "exp7_base_hgb",
+      "precision_outperform": 0.6255131671172525,
+      "predicted_outperform_rate": 0.5040121120363361,
+      "recall_outperform": 0.6303733602421796,
+      "unique_company_years": 19815,
+      "validation_observations": 19815
+    },
+    {
+      "accuracy": 0.6292707544789301,
+      "actual_outperform_rate": 0.5001261670451678,
+      "auc": 0.6807826928983772,
+      "balanced_accuracy": 0.6292805873762397,
+      "model": "regime_residual_corrector_mean_ensemble",
+      "precision_outperform": 0.6403239929947461,
+      "predicted_outperform_rate": 0.46106484986121626,
+      "recall_outperform": 0.5903128153380424,
+      "unique_company_years": 19815,
+      "validation_observations": 19815
+    },
+    {
+      "accuracy": 0.6284632853898562,
+      "actual_outperform_rate": 0.5001261670451678,
+      "auc": 0.6817268847186516,
+      "balanced_accuracy": 0.628462981574198,
+      "model": "regime_residual_corrector_residual_hgb",
+      "precision_outperform": 0.6282722513089005,
+      "predicted_outperform_rate": 0.5012364370426444,
+      "recall_outperform": 0.6296670030272452,
+      "unique_company_years": 19815,
+      "validation_observations": 19815
+    },
+    {
+      "accuracy": 0.6274539490285137,
+      "actual_outperform_rate": 0.5001261670451678,
+      "auc": 0.680852569643704,
+      "balanced_accuracy": 0.6274544601565528,
+      "model": "regime_residual_corrector_residual_random_forest",
+      "precision_outperform": 0.6280907985407378,
+      "predicted_outperform_rate": 0.49800656068634874,
+      "recall_outperform": 0.6254288597376387,
+      "unique_company_years": 19815,
+      "validation_observations": 19815
+    },
+    {
+      "accuracy": 0.6273025485743123,
+      "actual_outperform_rate": 0.5001261670451678,
+      "auc": 0.6747714743137506,
+      "balanced_accuracy": 0.6273277773561243,
+      "model": "regime_residual_corrector_residual_ridge",
+      "precision_outperform": 0.6592658004289138,
+      "predicted_outperform_rate": 0.4000504668180671,
+      "recall_outperform": 0.5273461150353178,
+      "unique_company_years": 19815,
+      "validation_observations": 19815
+    }
+  ],
+  "models_by_top10_precision": [
+    {
+      "actual_outperform_rate": 0.8148335015136225,
+      "mean_predicted_probability": 0.7985131861380906,
+      "min_predicted_probability": 0.7309423812403454,
+      "model": "regime_residual_corrector_mean_ensemble",
+      "selected_unique_company_years": 1982,
+      "selected_validation_observations": 1982,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8097880928355197,
+      "mean_predicted_probability": 0.8183840219206884,
+      "min_predicted_probability": 0.7507291519163017,
+      "model": "regime_residual_corrector_residual_hgb",
+      "selected_unique_company_years": 1982,
+      "selected_validation_observations": 1982,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8082744702320888,
+      "mean_predicted_probability": 0.8113785712122797,
+      "min_predicted_probability": 0.7507486005865482,
+      "model": "exp7_base_hgb",
+      "selected_unique_company_years": 1982,
+      "selected_validation_observations": 1982,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8062563067608476,
+      "mean_predicted_probability": 0.8147412571339736,
+      "min_predicted_probability": 0.749011036333918,
+      "model": "regime_residual_corrector_residual_random_forest",
+      "selected_unique_company_years": 1982,
+      "selected_validation_observations": 1982,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8037336024217961,
+      "mean_predicted_probability": 0.7709264516871284,
+      "min_predicted_probability": 0.6957805863632609,
+      "model": "regime_residual_corrector_residual_ridge",
+      "selected_unique_company_years": 1982,
+      "selected_validation_observations": 1982,
+      "slice": "top_10pct_predicted_probability"
+    }
+  ],
+  "outputs": {
+    "confidence_slices": "experiments/experiment_24_regime_residual_corrector/confidence_slices.csv",
+    "confidence_slices_by_year": "experiments/experiment_24_regime_residual_corrector/confidence_slices_by_year.csv",
+    "diagnostics": "experiments/experiment_24_regime_residual_corrector/residual_corrector_diagnostics.csv",
+    "experiment_config": "experiments/experiment_24_regime_residual_corrector/experiment_config.json",
+    "macro_year_features": "experiments/experiment_24_regime_residual_corrector/macro_year_features.csv",
+    "meta_frame": "experiments/experiment_24_regime_residual_corrector/meta_frame.csv",
+    "metrics_by_model": "experiments/experiment_24_regime_residual_corrector/metrics_by_model.csv",
+    "metrics_by_year": "experiments/experiment_24_regime_residual_corrector/metrics_by_year.csv",
+    "predictions": "experiments/experiment_24_regime_residual_corrector/ensemble_predictions.csv",
+    "summary": "experiments/experiment_24_regime_residual_corrector/summary.json"
+  }
+}
