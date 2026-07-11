@@ -1,0 +1,242 @@
+{
+  "config": {
+    "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+    "end_test_year": 2024,
+    "export_dir": "export",
+    "full_history_predictions": "experiments/experiment_7_walk_forward_pooled_cv_full_history/holdout_predictions.csv",
+    "min_meta_train_years": 2,
+    "model_zoo_predictions": "experiments/experiment_6_temporal_model_zoo/classification_predictions.csv",
+    "output_dir": "experiments/experiment_25_macro_conditioned_moe",
+    "random_seed": 2026,
+    "start_test_year": 2016,
+    "temperature": 0.08
+  },
+  "design": "Forecast-safe macro-conditioned mixture-of-experts. Expert predictions come from heterogeneous base learners; gating weights are learned from prior forecast years and macro-regime similarity.",
+  "experiment": "experiment_25_macro_conditioned_moe",
+  "metrics_by_model": [
+    {
+      "accuracy": 0.6317873975206939,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6870781859633645,
+      "balanced_accuracy": 0.6317877360158015,
+      "model": "conservative_boosted_tree",
+      "precision_outperform": 0.6323319027181689,
+      "predicted_outperform_rate": 0.49831676502039685,
+      "recall_outperform": 0.6300784034212402,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    },
+    {
+      "accuracy": 0.6195492890807557,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6664738859744965,
+      "balanced_accuracy": 0.6195469840083443,
+      "model": "extra_trees",
+      "precision_outperform": 0.6169208143045127,
+      "predicted_outperform_rate": 0.5116638282704266,
+      "recall_outperform": 0.6311871386711017,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    },
+    {
+      "accuracy": 0.6336092518515585,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6870782330213041,
+      "balanced_accuracy": 0.6336104217750413,
+      "model": "full_history_boosted_tree",
+      "precision_outperform": 0.6352997755690927,
+      "predicted_outperform_rate": 0.49411857895362193,
+      "recall_outperform": 0.6277025421715372,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    },
+    {
+      "accuracy": 0.5514277793179928,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.5744931009735259,
+      "balanced_accuracy": 0.5514052052882533,
+      "model": "linear_logistic",
+      "precision_outperform": 0.5419596207185706,
+      "predicted_outperform_rate": 0.6140045150302982,
+      "recall_outperform": 0.665399540666825,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    },
+    {
+      "accuracy": 0.6346389956037863,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6920969905042224,
+      "balanced_accuracy": 0.6346389420612233,
+      "model": "moe_global_prior_skill_gate",
+      "precision_outperform": 0.63465801139962,
+      "predicted_outperform_rate": 0.5002970414669888,
+      "recall_outperform": 0.6349093212956364,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    },
+    {
+      "accuracy": 0.6348370232484455,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6920954846501581,
+      "balanced_accuracy": 0.6348369304986985,
+      "model": "moe_hybrid_skill_regime_gate",
+      "precision_outperform": 0.6348025638996597,
+      "predicted_outperform_rate": 0.500495069111648,
+      "recall_outperform": 0.6353052981705868,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    },
+    {
+      "accuracy": 0.6241831359657808,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.676858531674078,
+      "balanced_accuracy": 0.624190768143311,
+      "model": "moe_macro_logistic_gate",
+      "precision_outperform": 0.6346549948506695,
+      "predicted_outperform_rate": 0.4614836231137867,
+      "recall_outperform": 0.5856497980517937,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    },
+    {
+      "accuracy": 0.6345993900748544,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6920830927260886,
+      "balanced_accuracy": 0.6345992345718694,
+      "model": "moe_macro_nearest_skill_gate",
+      "precision_outperform": 0.6344800316330566,
+      "predicted_outperform_rate": 0.5008119133431027,
+      "recall_outperform": 0.6353844935455769,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    },
+    {
+      "accuracy": 0.5871123608855796,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6191220602262066,
+      "balanced_accuracy": 0.5871234895828843,
+      "model": "neural_network",
+      "precision_outperform": 0.5982509369980368,
+      "predicted_outperform_rate": 0.44381955721018657,
+      "recall_outperform": 0.5309257939336343,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    },
+    {
+      "accuracy": 0.6305992316527387,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.68452715623965,
+      "balanced_accuracy": 0.6305976877836723,
+      "model": "random_forest",
+      "precision_outperform": 0.6286850725315863,
+      "predicted_outperform_rate": 0.5078220919640382,
+      "recall_outperform": 0.6383939177952007,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    }
+  ],
+  "models_by_top10_precision": [
+    {
+      "actual_outperform_rate": 0.8209900990099009,
+      "mean_predicted_probability": 0.7409271365949543,
+      "min_predicted_probability": 0.6884067449694585,
+      "model": "moe_global_prior_skill_gate",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8205940594059405,
+      "mean_predicted_probability": 0.7417287652654313,
+      "min_predicted_probability": 0.6889678600570004,
+      "model": "moe_hybrid_skill_regime_gate",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8201980198019801,
+      "mean_predicted_probability": 0.7425494741454803,
+      "min_predicted_probability": 0.6899967705780847,
+      "model": "moe_macro_nearest_skill_gate",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8166336633663366,
+      "mean_predicted_probability": 0.8075399509832397,
+      "min_predicted_probability": 0.7486461073098982,
+      "model": "full_history_boosted_tree",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.813069306930693,
+      "mean_predicted_probability": 0.7103983898620353,
+      "min_predicted_probability": 0.6579781968617502,
+      "model": "random_forest",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.807920792079208,
+      "mean_predicted_probability": 0.8029655519331961,
+      "min_predicted_probability": 0.7461023224039655,
+      "model": "conservative_boosted_tree",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.7857425742574258,
+      "mean_predicted_probability": 0.8169556831669651,
+      "min_predicted_probability": 0.7578173429895212,
+      "model": "moe_macro_logistic_gate",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.7782178217821782,
+      "mean_predicted_probability": 0.6539286870922058,
+      "min_predicted_probability": 0.6176734274346117,
+      "model": "extra_trees",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.6954455445544554,
+      "mean_predicted_probability": 0.8963925453007894,
+      "min_predicted_probability": 0.8157005423006385,
+      "model": "neural_network",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.6063366336633663,
+      "mean_predicted_probability": 0.888573678421227,
+      "min_predicted_probability": 0.7970918160769215,
+      "model": "linear_logistic",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    }
+  ],
+  "outputs": {
+    "aligned_components": "experiments/experiment_25_macro_conditioned_moe/aligned_components.csv",
+    "confidence_slices": "experiments/experiment_25_macro_conditioned_moe/confidence_slices.csv",
+    "confidence_slices_by_year": "experiments/experiment_25_macro_conditioned_moe/confidence_slices_by_year.csv",
+    "experiment_config": "experiments/experiment_25_macro_conditioned_moe/experiment_config.json",
+    "gates_by_year": "experiments/experiment_25_macro_conditioned_moe/gates_by_year.csv",
+    "macro_year_features": "experiments/experiment_25_macro_conditioned_moe/macro_year_features.csv",
+    "metrics_by_model": "experiments/experiment_25_macro_conditioned_moe/metrics_by_model.csv",
+    "metrics_by_year": "experiments/experiment_25_macro_conditioned_moe/metrics_by_year.csv",
+    "moe_predictions": "experiments/experiment_25_macro_conditioned_moe/moe_predictions.csv",
+    "summary": "experiments/experiment_25_macro_conditioned_moe/summary.json"
+  }
+}
