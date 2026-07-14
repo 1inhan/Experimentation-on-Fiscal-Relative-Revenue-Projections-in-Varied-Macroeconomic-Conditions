@@ -1,0 +1,5 @@
+model,start,end,correct,top10_n,top10_precision_pct
+exp7_raw_hgb,2016,2024,2093,2528,82.79272151898735
+nested_reliability_reranker,2016,2024,2087,2528,82.55537974683544
+exp7_raw_hgb,2021,2024,948,1188,79.7979797979798
+nested_reliability_reranker,2021,2024,949,1188,79.8821548821549
