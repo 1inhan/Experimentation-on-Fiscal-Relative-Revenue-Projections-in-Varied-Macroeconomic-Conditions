@@ -1,0 +1,137 @@
+{
+  "config": {
+    "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+    "end_test_year": 2024,
+    "exp7_predictions": "experiments/experiment_7_walk_forward_pooled_cv_full_history/holdout_predictions.csv",
+    "export_dir": "export",
+    "macro_distance_bandwidth": 3.0,
+    "max_correction": 0.18,
+    "min_meta_train_years": 2,
+    "output_dir": "experiments/experiment_30_residual_corrector_2016_2024",
+    "random_seed": 2026,
+    "start_test_year": 2016
+  },
+  "design": "Forecast-safe residual-correction ensemble on top of Exp7 HGB. For each future year, residual models are trained only on prior forecast-year errors and gated by macro-regime distance.",
+  "experiment": "experiment_24_regime_residual_corrector",
+  "metrics_by_model": [
+    {
+      "accuracy": 0.6336092518515585,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6870782330213041,
+      "balanced_accuracy": 0.6336104217750413,
+      "model": "exp7_base_hgb",
+      "precision_outperform": 0.6352997755690927,
+      "predicted_outperform_rate": 0.49411857895362193,
+      "recall_outperform": 0.6277025421715372,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    },
+    {
+      "accuracy": 0.6354707117113549,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.687608830112393,
+      "balanced_accuracy": 0.6354774580736661,
+      "model": "regime_residual_corrector_mean_ensemble",
+      "precision_outperform": 0.6454738631534211,
+      "predicted_outperform_rate": 0.46595904788308445,
+      "recall_outperform": 0.6014096776748238,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    },
+    {
+      "accuracy": 0.6345993900748544,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6883145078360065,
+      "balanced_accuracy": 0.6346007404259336,
+      "model": "regime_residual_corrector_residual_hgb",
+      "precision_outperform": 0.6365534409379267,
+      "predicted_outperform_rate": 0.49320765178818965,
+      "recall_outperform": 0.6277817375465273,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    },
+    {
+      "accuracy": 0.6340845181987406,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6875844854716894,
+      "balanced_accuracy": 0.6340865822417114,
+      "model": "regime_residual_corrector_residual_random_forest",
+      "precision_outperform": 0.6370328425821065,
+      "predicted_outperform_rate": 0.4896035486553923,
+      "recall_outperform": 0.6236635780470421,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    },
+    {
+      "accuracy": 0.6331339855043764,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6802718542184689,
+      "balanced_accuracy": 0.63314861397992,
+      "model": "regime_residual_corrector_residual_ridge",
+      "precision_outperform": 0.6563197026022305,
+      "predicted_outperform_rate": 0.4261554913065864,
+      "recall_outperform": 0.5592777381800903,
+      "unique_company_years": 25249,
+      "validation_observations": 25249
+    }
+  ],
+  "models_by_top10_precision": [
+    {
+      "actual_outperform_rate": 0.8289108910891089,
+      "mean_predicted_probability": 0.8003046961170288,
+      "min_predicted_probability": 0.7349637990051994,
+      "model": "regime_residual_corrector_mean_ensemble",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8217821782178217,
+      "mean_predicted_probability": 0.8144260569307739,
+      "min_predicted_probability": 0.749039996129032,
+      "model": "regime_residual_corrector_residual_hgb",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.817029702970297,
+      "mean_predicted_probability": 0.8110746800856069,
+      "min_predicted_probability": 0.7469874977614521,
+      "model": "regime_residual_corrector_residual_random_forest",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8166336633663366,
+      "mean_predicted_probability": 0.8075399509832397,
+      "min_predicted_probability": 0.7486461073098982,
+      "model": "exp7_base_hgb",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    },
+    {
+      "actual_outperform_rate": 0.8102970297029704,
+      "mean_predicted_probability": 0.7869100379479069,
+      "min_predicted_probability": 0.7134570588273965,
+      "model": "regime_residual_corrector_residual_ridge",
+      "selected_unique_company_years": 2525,
+      "selected_validation_observations": 2525,
+      "slice": "top_10pct_predicted_probability"
+    }
+  ],
+  "outputs": {
+    "confidence_slices": "experiments/experiment_30_residual_corrector_2016_2024/confidence_slices.csv",
+    "confidence_slices_by_year": "experiments/experiment_30_residual_corrector_2016_2024/confidence_slices_by_year.csv",
+    "diagnostics": "experiments/experiment_30_residual_corrector_2016_2024/residual_corrector_diagnostics.csv",
+    "experiment_config": "experiments/experiment_30_residual_corrector_2016_2024/experiment_config.json",
+    "macro_year_features": "experiments/experiment_30_residual_corrector_2016_2024/macro_year_features.csv",
+    "meta_frame": "experiments/experiment_30_residual_corrector_2016_2024/meta_frame.csv",
+    "metrics_by_model": "experiments/experiment_30_residual_corrector_2016_2024/metrics_by_model.csv",
+    "metrics_by_year": "experiments/experiment_30_residual_corrector_2016_2024/metrics_by_year.csv",
+    "predictions": "experiments/experiment_30_residual_corrector_2016_2024/ensemble_predictions.csv",
+    "summary": "experiments/experiment_30_residual_corrector_2016_2024/summary.json"
+  }
+}

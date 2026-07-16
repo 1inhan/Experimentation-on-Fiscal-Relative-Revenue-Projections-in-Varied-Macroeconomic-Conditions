@@ -1,0 +1,12 @@
+{
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "end_test_year": 2024,
+  "exp7_predictions": "experiments/experiment_7_walk_forward_pooled_cv_full_history/holdout_predictions.csv",
+  "export_dir": "export",
+  "macro_distance_bandwidth": 3.0,
+  "max_correction": 0.18,
+  "min_meta_train_years": 2,
+  "output_dir": "experiments/experiment_30_residual_corrector_2016_2024",
+  "random_seed": 2026,
+  "start_test_year": 2016
+}
