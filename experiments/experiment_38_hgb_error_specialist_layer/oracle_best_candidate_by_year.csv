@@ -1,0 +1,10 @@
+prediction_year,model,correct_top10,top10_n,top10_precision_pct
+2016,error_logistic_nonboost_mean_soft_gamma1.5,242,276,87.68115942028986
+2017,error_extra_trees_nonboost_prior_top10_weighted_route_thr0.45,232,268,86.56716417910447
+2018,error_logistic_nonboost_mean_soft_gamma1.5,200,240,83.33333333333334
+2019,error_logistic_nonboost_logistic_stacker_prior_years_route_thr0.55,239,273,87.54578754578755
+2020,error_extra_trees_random_forest_soft_gamma0.75,244,283,86.21908127208481
+2021,error_extra_trees_nonboost_mean_soft_gamma0.75,231,288,80.20833333333334
+2022,error_extra_trees_nonboost_logistic_stacker_prior_years_soft_gamma0.75,249,316,78.79746835443038
+2023,error_extra_trees_random_forest_route_thr0.45,251,295,85.08474576271186
+2024,error_rf_random_forest_soft_gamma2.0,244,289,84.42906574394463

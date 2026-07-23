@@ -1,0 +1,10 @@
+prediction_year,chosen_layer_model,prior_correct,prior_n,prior_top10_pct
+2016,hgb_base,0,0,
+2017,hgb_base,0,0,
+2018,error_logistic_nonboost_mean_soft_gamma2.0,474,544,87.13235294117648
+2019,error_logistic_nonboost_mean_soft_gamma2.0,674,784,85.96938775510205
+2020,error_logistic_nonboost_mean_soft_gamma2.0,910,1057,86.09271523178808
+2021,error_logistic_random_forest_soft_gamma2.0,1150,1340,85.82089552238806
+2022,error_logistic_nonboost_mean_soft_gamma1.5,1374,1628,84.3980343980344
+2023,error_rf_random_forest_soft_gamma2.0,1617,1944,83.17901234567901
+2024,error_rf_random_forest_soft_gamma2.0,1865,2239,83.29611433675748
