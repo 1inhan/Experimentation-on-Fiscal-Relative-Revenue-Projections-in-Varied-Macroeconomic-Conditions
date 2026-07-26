@@ -1,0 +1,1433 @@
+[
+  {
+    "threshold": 0.55,
+    "year": 2016,
+    "train_rows": 2574,
+    "test_rows": 416,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0175950497968955
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1016666666666666
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 8.075
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0155185200733246
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.55,
+    "year": 2017,
+    "train_rows": 2990,
+    "test_rows": 496,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0151283836675734
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1075
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 7.358333333333333
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0211986131266482
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.55,
+    "year": 2018,
+    "train_rows": 3486,
+    "test_rows": 415,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0175950497968955
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1075
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 7.358333333333333
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0211986131266482
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.55,
+    "year": 2019,
+    "train_rows": 3901,
+    "test_rows": 567,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0175950497968955
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1075
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 7.358333333333333
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.021815663030564
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.55,
+    "year": 2020,
+    "train_rows": 4468,
+    "test_rows": 526,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.020023809043401
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1325
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 6.158333333333334
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0212511075148453
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.55,
+    "year": 2021,
+    "train_rows": 4994,
+    "test_rows": 558,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.020023809043401
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.14
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 6.158333333333334
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.021815663030564
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.55,
+    "year": 2022,
+    "train_rows": 5552,
+    "test_rows": 668,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.020023809043401
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.14
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 6.158333333333334
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0212511075148453
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.55,
+    "year": 2023,
+    "train_rows": 6220,
+    "test_rows": 723,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.020023809043401
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.14
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 6.158333333333334
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.021815663030564
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.55,
+    "year": 2024,
+    "train_rows": 6943,
+    "test_rows": 619,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0205079891151198
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.14
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 5.3500000000000005
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0212511075148453
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.6,
+    "year": 2016,
+    "train_rows": 5197,
+    "test_rows": 869,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0175950497968955
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1016666666666666
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 8.075
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0155185200733246
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.6,
+    "year": 2017,
+    "train_rows": 6066,
+    "test_rows": 967,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0151283836675734
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1075
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 7.358333333333333
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0211986131266482
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.6,
+    "year": 2018,
+    "train_rows": 7033,
+    "test_rows": 836,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0175950497968955
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1075
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 7.358333333333333
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0211986131266482
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.6,
+    "year": 2019,
+    "train_rows": 7869,
+    "test_rows": 1104,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0175950497968955
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1075
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 7.358333333333333
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.021815663030564
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.6,
+    "year": 2020,
+    "train_rows": 8973,
+    "test_rows": 1061,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.020023809043401
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1325
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 6.158333333333334
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0212511075148453
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.6,
+    "year": 2021,
+    "train_rows": 10034,
+    "test_rows": 1150,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.020023809043401
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.14
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 6.158333333333334
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.021815663030564
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.6,
+    "year": 2022,
+    "train_rows": 11184,
+    "test_rows": 1285,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.020023809043401
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.14
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 6.158333333333334
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0212511075148453
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.6,
+    "year": 2023,
+    "train_rows": 12469,
+    "test_rows": 1355,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.020023809043401
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1325
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 6.158333333333334
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.021815663030564
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.6,
+    "year": 2024,
+    "train_rows": 13824,
+    "test_rows": 1192,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0205079891151198
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.14
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 5.3500000000000005
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0212511075148453
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.65,
+    "year": 2016,
+    "train_rows": 7307,
+    "test_rows": 1334,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0175950497968955
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1016666666666666
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 8.075
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0155185200733246
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.65,
+    "year": 2017,
+    "train_rows": 8641,
+    "test_rows": 1476,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0151283836675734
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1075
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 7.358333333333333
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0211986131266482
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.65,
+    "year": 2018,
+    "train_rows": 10117,
+    "test_rows": 1216,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0175950497968955
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1075
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 7.358333333333333
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0211986131266482
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.65,
+    "year": 2019,
+    "train_rows": 11333,
+    "test_rows": 1586,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0175950497968955
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1075
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 7.358333333333333
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.021815663030564
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.65,
+    "year": 2020,
+    "train_rows": 12919,
+    "test_rows": 1553,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.020023809043401
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.1325
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 6.158333333333334
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0212511075148453
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.65,
+    "year": 2021,
+    "train_rows": 14472,
+    "test_rows": 1685,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.020023809043401
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.14
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 6.158333333333334
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.021815663030564
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.65,
+    "year": 2022,
+    "train_rows": 16157,
+    "test_rows": 1852,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.020023809043401
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.14
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 6.158333333333334
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0212511075148453
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.65,
+    "year": 2023,
+    "train_rows": 18009,
+    "test_rows": 1928,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.020023809043401
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.14
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 5.3500000000000005
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.021815663030564
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  },
+  {
+    "threshold": 0.65,
+    "year": 2024,
+    "train_rows": 19937,
+    "test_rows": 1664,
+    "feature_count": 450,
+    "base_feature_count": 84,
+    "industry_dummy_count": 38,
+    "regime_count": 6,
+    "regime_columns": [
+      "regime_high_inflation",
+      "regime_high_rates",
+      "regime_high_unemployment",
+      "regime_weak_gdp",
+      "regime_inverted_yield_curve",
+      "regime_recession_year"
+    ],
+    "regime_thresholds": {
+      "regime_high_inflation": {
+        "source_column": "macro_cpi_yoy_growth_lag1",
+        "rule": "above_median",
+        "threshold": 0.0205079891151198
+      },
+      "regime_high_rates": {
+        "source_column": "macro_fed_funds_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 0.14
+      },
+      "regime_high_unemployment": {
+        "source_column": "macro_unemployment_rate_avg_lag1",
+        "rule": "above_median",
+        "threshold": 5.3500000000000005
+      },
+      "regime_weak_gdp": {
+        "source_column": "macro_real_gdp_yoy_growth_lag1",
+        "rule": "below_median",
+        "threshold": 0.0212511075148453
+      },
+      "regime_inverted_yield_curve": {
+        "source_column": "macro_ten_year_two_year_spread_avg_lag1",
+        "rule": "below_zero",
+        "threshold": 0.0
+      },
+      "regime_recession_year": {
+        "source_column": "macro_recession_any_lag1",
+        "rule": "above_zero",
+        "threshold": 0.0
+      }
+    },
+    "firm_macro_interaction_count": 84,
+    "industry_regime_interaction_count": 228,
+    "total_feature_count": 440
+  }
+]
