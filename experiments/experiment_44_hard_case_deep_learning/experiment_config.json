@@ -1,0 +1,18 @@
+{
+  "batch_size": 1024,
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "end_test_year": 2024,
+  "epochs": 10,
+  "exp7_predictions_path": "experiments/experiment_7_walk_forward_pooled_cv_full_history/holdout_predictions.csv",
+  "hard_confidence_threshold": 0.8,
+  "learning_rate": 0.001,
+  "min_train_years": 3,
+  "output_dir": "experiments/experiment_44_hard_case_deep_learning",
+  "patience": 3,
+  "random_seed": 2026,
+  "start_test_year": 2016,
+  "target_column": "target_primary_industry_relative_growth",
+  "weight_decay": 0.0005,
+  "winsorize_lower": 0.01,
+  "winsorize_upper": 0.99
+}

@@ -1,0 +1,151 @@
+{
+  "experiment": "experiment_44_hard_case_deep_learning",
+  "hard_case_definition": "Exp7 confidence < 0.8",
+  "overall_accuracy_rank": [
+    {
+      "accuracy": 0.6171409098653945,
+      "actual_outperform_rate": 0.4884988924859431,
+      "auc": 0.6608534411833804,
+      "balanced_accuracy": 0.6166813828567259,
+      "model": "exp7_hgb_on_same_hard_cases",
+      "precision_outperform": 0.6106550062466536,
+      "predicted_positive_rate": 0.4773385585278582,
+      "prediction_year": 2024,
+      "recall_outperform": 0.5967038716428322,
+      "rows": 23476,
+      "test_hard_rows": 23476,
+      "train_hard_rows": 0
+    },
+    {
+      "accuracy": 0.6141165445561424,
+      "actual_outperform_rate": 0.4884988924859431,
+      "auc": 0.6566885011201694,
+      "balanced_accuracy": 0.6136760035804523,
+      "model": "deep_hgb_probability_blend_hard_cases",
+      "precision_outperform": 0.6072860069475372,
+      "predicted_positive_rate": 0.4782330891122849,
+      "prediction_year": 2024,
+      "recall_outperform": 0.5945238925706313,
+      "rows": 23476,
+      "test_hard_rows": 23476,
+      "train_hard_rows": 0
+    },
+    {
+      "accuracy": 0.5855767592434827,
+      "actual_outperform_rate": 0.4884988924859431,
+      "auc": 0.6179807941665213,
+      "balanced_accuracy": 0.5851740480186793,
+      "model": "deep_average_ensemble_hard_cases",
+      "precision_outperform": 0.5770765003102561,
+      "predicted_positive_rate": 0.48053331061509624,
+      "prediction_year": 2024,
+      "recall_outperform": 0.5676665504011161,
+      "rows": 23476,
+      "test_hard_rows": 23476,
+      "train_hard_rows": 0
+    },
+    {
+      "accuracy": 0.5820412336002726,
+      "actual_outperform_rate": 0.4884988924859431,
+      "auc": 0.6147844670231473,
+      "balanced_accuracy": 0.5806769007848971,
+      "model": "gated_cross_network_hard_cases",
+      "precision_outperform": 0.5803727431566686,
+      "predicted_positive_rate": 0.4388311467030159,
+      "prediction_year": 2024,
+      "recall_outperform": 0.5213637949075689,
+      "rows": 23476,
+      "test_hard_rows": 23476,
+      "train_hard_rows": 0
+    },
+    {
+      "accuracy": 0.5792298517635032,
+      "actual_outperform_rate": 0.4884988924859431,
+      "auc": 0.6089069834736383,
+      "balanced_accuracy": 0.5801129237873507,
+      "model": "deep_residual_mlp_hard_cases",
+      "precision_outperform": 0.5631152746903779,
+      "predicted_positive_rate": 0.5365479638780031,
+      "prediction_year": 2024,
+      "recall_outperform": 0.6185036623648413,
+      "rows": 23476,
+      "test_hard_rows": 23476,
+      "train_hard_rows": 0
+    },
+    {
+      "accuracy": 0.5115011075140569,
+      "actual_outperform_rate": 0.4884988924859431,
+      "auc": NaN,
+      "balanced_accuracy": 0.5,
+      "model": "always_zero_on_same_hard_cases",
+      "precision_outperform": 0.0,
+      "predicted_positive_rate": 0.0,
+      "prediction_year": 2024,
+      "recall_outperform": 0.0,
+      "rows": 23476,
+      "test_hard_rows": 23476,
+      "train_hard_rows": 0
+    }
+  ],
+  "overall_top10_precision_rank": [
+    {
+      "actual_outperformers_selected": 1763,
+      "model": "exp7_hgb_on_same_hard_cases",
+      "precision": 0.7508517887563884,
+      "rows": 23476,
+      "selected_rows": 2348,
+      "top_fraction": 0.1
+    },
+    {
+      "actual_outperformers_selected": 1696,
+      "model": "deep_hgb_probability_blend_hard_cases",
+      "precision": 0.7223168654173765,
+      "rows": 23476,
+      "selected_rows": 2348,
+      "top_fraction": 0.1
+    },
+    {
+      "actual_outperformers_selected": 1557,
+      "model": "deep_average_ensemble_hard_cases",
+      "precision": 0.6631175468483816,
+      "rows": 23476,
+      "selected_rows": 2348,
+      "top_fraction": 0.1
+    },
+    {
+      "actual_outperformers_selected": 1550,
+      "model": "gated_cross_network_hard_cases",
+      "precision": 0.6601362862010222,
+      "rows": 23476,
+      "selected_rows": 2348,
+      "top_fraction": 0.1
+    },
+    {
+      "actual_outperformers_selected": 1528,
+      "model": "deep_residual_mlp_hard_cases",
+      "precision": 0.6507666098807495,
+      "rows": 23476,
+      "selected_rows": 2348,
+      "top_fraction": 0.1
+    },
+    {
+      "actual_outperformers_selected": 1147,
+      "model": "always_zero_on_same_hard_cases",
+      "precision": 0.4885008517887564,
+      "rows": 23476,
+      "selected_rows": 2348,
+      "top_fraction": 0.1
+    }
+  ],
+  "test_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ]
+}

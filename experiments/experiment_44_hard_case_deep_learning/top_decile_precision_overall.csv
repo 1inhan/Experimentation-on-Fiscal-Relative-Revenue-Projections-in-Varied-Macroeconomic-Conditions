@@ -1,0 +1,7 @@
+model,rows,selected_rows,actual_outperformers_selected,top_fraction,precision
+always_zero_on_same_hard_cases,23476,2348,1147,0.1,0.4885008517887564
+deep_average_ensemble_hard_cases,23476,2348,1557,0.1,0.6631175468483816
+deep_hgb_probability_blend_hard_cases,23476,2348,1696,0.1,0.7223168654173765
+deep_residual_mlp_hard_cases,23476,2348,1528,0.1,0.6507666098807495
+exp7_hgb_on_same_hard_cases,23476,2348,1763,0.1,0.7508517887563884
+gated_cross_network_hard_cases,23476,2348,1550,0.1,0.6601362862010222
