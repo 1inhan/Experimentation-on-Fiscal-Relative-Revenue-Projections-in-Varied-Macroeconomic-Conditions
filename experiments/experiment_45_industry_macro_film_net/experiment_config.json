@@ -1,0 +1,17 @@
+{
+  "batch_size": 1024,
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "end_test_year": 2024,
+  "epochs": 18,
+  "exp7_predictions_path": "experiments/experiment_7_walk_forward_pooled_cv_full_history/holdout_predictions.csv",
+  "learning_rate": 0.001,
+  "min_train_years": 3,
+  "output_dir": "experiments/experiment_45_industry_macro_film_net",
+  "patience": 4,
+  "random_seed": 2026,
+  "start_test_year": 2016,
+  "target_column": "target_primary_industry_relative_growth",
+  "weight_decay": 0.001,
+  "winsorize_lower": 0.01,
+  "winsorize_upper": 0.99
+}

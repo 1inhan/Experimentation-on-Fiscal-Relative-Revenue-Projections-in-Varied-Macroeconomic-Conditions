@@ -1,0 +1,61 @@
+{
+  "architecture": "custom industry-macro FiLM residual neural network",
+  "experiment": "experiment_45_industry_macro_film_net",
+  "feature_counts": {
+    "firm": 55,
+    "macro_and_regime": 35
+  },
+  "metrics_by_model": [
+    {
+      "accuracy": 0.6336092518515585,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6870782330213041,
+      "balanced_accuracy": 0.6336104217750413,
+      "model": "exp7_hgb_benchmark_same_rows",
+      "precision_outperform": 0.6352997755690927,
+      "predicted_positive_rate": 0.49411857895362193,
+      "prediction_year": 2024,
+      "recall_outperform": 0.6277025421715372,
+      "rows": 25249
+    },
+    {
+      "accuracy": 0.6126975325755476,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6610400335444051,
+      "balanced_accuracy": 0.6126971644529545,
+      "model": "industry_macro_film_net",
+      "precision_outperform": 0.6123737373737373,
+      "predicted_positive_rate": 0.5018812626242624,
+      "prediction_year": 2024,
+      "recall_outperform": 0.6145561099231804,
+      "rows": 25249
+    }
+  ],
+  "test_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "top10_precision": [
+    {
+      "actual_outperformers_selected": 2062,
+      "model": "exp7_hgb_benchmark_same_rows",
+      "precision": 0.8166336633663366,
+      "rows": 25249,
+      "selected_rows": 2525
+    },
+    {
+      "actual_outperformers_selected": 1962,
+      "model": "industry_macro_film_net",
+      "precision": 0.777029702970297,
+      "rows": 25249,
+      "selected_rows": 2525
+    }
+  ]
+}
