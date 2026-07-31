@@ -1,0 +1,46 @@
+{
+  "experiment": "experiment_46_reward_margin_policy_net",
+  "metrics_by_model": [
+    {
+      "accuracy": 0.6336092518515585,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6870782330213041,
+      "balanced_accuracy": 0.6336104217750413,
+      "mean_confidence": 0.642863074515193,
+      "model": "exp7_hgb_benchmark_same_rows",
+      "precision_outperform": 0.6352997755690927,
+      "predicted_positive_rate": 0.49411857895362193,
+      "recall_outperform": 0.6277025421715372,
+      "rows": 25249
+    },
+    {
+      "accuracy": 0.6050140599627708,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6387355302012396,
+      "balanced_accuracy": 0.6050256599414847,
+      "mean_confidence": 0.8319828757328904,
+      "model": "reward_margin_policy_net",
+      "precision_outperform": 0.6190561636461511,
+      "predicted_positive_rate": 0.4414432254742762,
+      "recall_outperform": 0.546448087431694,
+      "rows": 25249
+    }
+  ],
+  "objective": "custom reward/margin neural policy: heavy wrong-prediction penalty plus extra penalty for indecisive middle outputs",
+  "top10_precision": [
+    {
+      "actual_outperformers_selected": 2062,
+      "model": "exp7_hgb_benchmark_same_rows",
+      "precision": 0.8166336633663366,
+      "rows": 25249,
+      "selected_rows": 2525
+    },
+    {
+      "actual_outperformers_selected": 1825,
+      "model": "reward_margin_policy_net",
+      "precision": 0.7227722772277227,
+      "rows": 25249,
+      "selected_rows": 2525
+    }
+  ]
+}
