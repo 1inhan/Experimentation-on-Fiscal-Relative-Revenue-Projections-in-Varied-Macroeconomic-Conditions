@@ -1,0 +1,17 @@
+{
+  "dataset_path": "data/processed/independent_year_primary_dataset.csv",
+  "dirichlet_strength": 8.0,
+  "end_test_year": 2024,
+  "exp7_predictions_path": "experiments/experiment_7_walk_forward_pooled_cv_full_history/holdout_predictions.csv",
+  "hgb_l2_regularization": 0.1,
+  "hgb_learning_rate": 0.05,
+  "hgb_max_iter": 90,
+  "min_train_years": 3,
+  "monte_carlo_worlds": 9,
+  "output_dir": "experiments/experiment_48_macro_block_monte_carlo_ensemble_quick9",
+  "random_seed": 2026,
+  "start_test_year": 2016,
+  "target_column": "target_primary_industry_relative_growth",
+  "winsorize_lower": 0.01,
+  "winsorize_upper": 0.99
+}

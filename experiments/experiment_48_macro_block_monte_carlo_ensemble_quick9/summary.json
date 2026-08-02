@@ -1,0 +1,62 @@
+{
+  "experiment": "experiment_48_macro_block_monte_carlo_ensemble",
+  "method": "All historical rows are retained. Monte Carlo worlds change year-block sample weights only; each holdout year is excluded from training.",
+  "metrics_by_model": [
+    {
+      "accuracy": 0.6356687393560141,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6902445954991754,
+      "balanced_accuracy": 0.6356693760369452,
+      "mean_confidence": 0.6364576618518474,
+      "model": "macro_block_mc_hgb_mean_probability",
+      "precision_outperform": 0.6366390306122449,
+      "predicted_positive_rate": 0.49681175492098695,
+      "recall_outperform": 0.6324542646709432,
+      "rows": 25249
+    },
+    {
+      "accuracy": 0.6336092518515585,
+      "actual_outperform_rate": 0.5000990138223296,
+      "auc": 0.6870782330213041,
+      "balanced_accuracy": 0.6336104217750413,
+      "mean_confidence": 0.642863074515193,
+      "model": "exp7_hgb_benchmark_same_rows",
+      "precision_outperform": 0.6352997755690927,
+      "predicted_positive_rate": 0.49411857895362193,
+      "recall_outperform": 0.6277025421715372,
+      "rows": 25249
+    }
+  ],
+  "outputs": {
+    "metrics": "experiments/experiment_48_macro_block_monte_carlo_ensemble_quick9/metrics_by_model.csv",
+    "predictions": "experiments/experiment_48_macro_block_monte_carlo_ensemble_quick9/mc_ensemble_predictions.csv",
+    "world_weights": "experiments/experiment_48_macro_block_monte_carlo_ensemble_quick9/monte_carlo_world_weights.csv"
+  },
+  "test_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "top10_precision": [
+    {
+      "actual_outperformers_selected": 2062,
+      "model": "exp7_hgb_benchmark_same_rows",
+      "precision": 0.8166336633663366,
+      "rows": 25249,
+      "selected_rows": 2525
+    },
+    {
+      "actual_outperformers_selected": 2058,
+      "model": "macro_block_mc_hgb_mean_probability",
+      "precision": 0.815049504950495,
+      "rows": 25249,
+      "selected_rows": 2525
+    }
+  ]
+}
