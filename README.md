@@ -6,6 +6,25 @@ This repository contains a reproducible Python research pipeline for an undergra
 
 The project builds a U.S. public-company annual panel from free public sources, engineers firm and macro features using only information available before the prediction year, and evaluates forecast-safe models for identifying companies likely to outperform their industry median revenue growth.
 
+## A note on the commit history
+
+The experiments in this repository were run one per day over roughly seven
+weeks. They were **not** committed as they were produced — `experiments/` was
+excluded from version control during the project, and the full set was
+committed retroactively in a single pass once the work had been reviewed. Each
+commit is dated to the day its experiment was run, ordered by experiment number.
+
+Two things follow, stated here rather than left to be discovered:
+
+- **Commit dates are reconstructed**, not contemporaneous. They record when each
+  experiment ran, not when it reached git.
+- **Filesystem timestamps on the artifacts match neither.** They were rewritten
+  by a later review pass and cluster into a few days at the end of the project.
+
+[`docs/EXTERNAL_REVIEW_LOG.md`](docs/EXTERNAL_REVIEW_LOG.md) records the review
+timestamps as observed, which experiments are covered, and which large
+prediction files were omitted for size.
+
 ## Current Research Status
 
 The current recommended model is the **Exp7 full-history walk-forward boosted-tree model**.
