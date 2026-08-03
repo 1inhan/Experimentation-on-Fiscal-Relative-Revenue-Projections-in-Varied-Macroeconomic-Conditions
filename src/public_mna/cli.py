@@ -8,22 +8,31 @@ import typer
 
 from .config import Settings
 from .attention_sequence_experiment import AttentionSequenceConfig, run_attention_sequence_experiment
+from .category_balanced_training import CategoryBalancedTrainingConfig, run_category_balanced_training
 from .confidence_experiment import ConfidenceExperimentConfig, run_confidence_experiment
 from .cv_design import SplitConfig, build_cv_splits
 from .db import Database
+from .distribution_shift_diagnostics import DistributionShiftDiagnosticsConfig, run_distribution_shift_diagnostics
 from .diverse_model_ensemble import DiverseModelEnsembleConfig, run_diverse_model_ensemble
+from .drift_aware_forecast import DriftAwareForecastConfig, run_drift_aware_forecast
 from .ema_dirichlet_experiment import EmaDirichletConfig, run_ema_dirichlet_experiment
 from .forecast_safe_ensemble import ForecastSafeEnsembleConfig, run_forecast_safe_ensemble
 from .hgb_regularization_experiment import HgbRegularizationConfig, run_hgb_regularization_experiment
 from .ingest import import_company_from_files, ingest_company
 from .independent_year import build_independent_year_dataset
 from .macro import clean_fred_data, merge_macro_with_panel
+from .macro_conditioned_moe import MacroConditionedMoeConfig, run_macro_conditioned_moe
 from .model_sequence import ModelSequenceConfig, run_model_sequence
 from .one_year_transfer_experiment import OneYearTransferConfig, run_one_year_transfer_experiment
 from .one_year_transfer_tuning import OneYearTransferTuningConfig, run_one_year_transfer_tuning
 from .pooled_macro_experiment import PooledMacroExperimentConfig, run_pooled_macro_experiment
 from .quality import build_quality_filtered_dataset, generate_quality_reports
+from .random_validation_balanced_training import (
+    RandomValidationBalancedTrainingConfig,
+    run_random_validation_balanced_training,
+)
 from .regime_dynamic_ensemble import RegimeDynamicEnsembleConfig, run_regime_dynamic_ensemble
+from .regime_residual_corrector import RegimeResidualCorrectorConfig, run_regime_residual_corrector
 from .reports import company_profile, export_table
 from .ridge_experiment import RidgeExperimentConfig, run_ridge_baseline_experiment
 from .sec_bulk import audit_sec_fsds, build_annual_panel, extract_selected_financial_facts, select_annual_filings
@@ -496,6 +505,11 @@ def train_walk_forward_pooled_cv_cmd(
     min_train_years: int = typer.Option(3, "--min-train-years"),
     seed: int = typer.Option(2026, "--seed"),
     hgb_max_iter: int = typer.Option(300, "--hgb-max-iter"),
+    exclude_peer_group_size_feature: bool = typer.Option(
+        False,
+        "--exclude-peer-group-size-feature/--include-peer-group-size-feature",
+        help="Remove peer-group-size columns from Exp7 model inputs.",
+    ),
 ) -> None:
     """Run Experiment 7 historical pooled CV followed by next-year holdout tests."""
     config = WalkForwardPooledCVConfig(
@@ -509,6 +523,7 @@ def train_walk_forward_pooled_cv_cmd(
         min_train_years=min_train_years,
         random_seed=seed,
         hgb_max_iter=hgb_max_iter,
+        exclude_peer_group_size_feature=exclude_peer_group_size_feature,
     )
     result = run_walk_forward_pooled_cv(config)
     typer.echo(json.dumps(result, indent=2))
@@ -843,6 +858,215 @@ def train_hgb_regularization_grid_cmd(
         random_seed=seed,
     )
     result = run_hgb_regularization_experiment(config)
+    typer.echo(json.dumps(result, indent=2))
+
+
+@app.command("train-distribution-shift-diagnostics")
+def train_distribution_shift_diagnostics_cmd(
+    dataset: Path = typer.Option(Path("data/processed/independent_year_primary_dataset.csv"), "--dataset"),
+    exp7_dir: Path = typer.Option(Path("experiments/experiment_7_walk_forward_pooled_cv_full_history"), "--exp7-dir"),
+    output_dir: Path = typer.Option(Path("experiments/experiment_19_distribution_shift_diagnostics"), "--output-dir"),
+    export_dir: Path = typer.Option(Path("export"), "--export-dir"),
+    start_test_year: int = typer.Option(2012, "--start-test-year"),
+    end_test_year: int = typer.Option(2024, "--end-test-year"),
+    min_train_years: int = typer.Option(1, "--min-train-years"),
+) -> None:
+    """Diagnose train-vs-future distribution shift and Exp7 CV-to-holdout drops."""
+    config = DistributionShiftDiagnosticsConfig(
+        dataset_path=str(dataset),
+        exp7_dir=str(exp7_dir),
+        output_dir=str(output_dir),
+        export_dir=str(export_dir),
+        start_test_year=start_test_year,
+        end_test_year=end_test_year,
+        min_train_years=min_train_years,
+    )
+    result = run_distribution_shift_diagnostics(config)
+    typer.echo(json.dumps(result, indent=2))
+
+
+@app.command("train-drift-aware-forecast")
+def train_drift_aware_forecast_cmd(
+    dataset: Path = typer.Option(Path("data/processed/independent_year_primary_dataset.csv"), "--dataset"),
+    output_dir: Path = typer.Option(Path("experiments/experiment_20_drift_aware_forecast"), "--output-dir"),
+    export_dir: Path = typer.Option(Path("export"), "--export-dir"),
+    target_column: str = typer.Option("target_primary_industry_relative_growth", "--target-column"),
+    start_test_year: int = typer.Option(2021, "--start-test-year"),
+    end_test_year: int = typer.Option(2024, "--end-test-year"),
+    min_train_years: int = typer.Option(3, "--min-train-years"),
+    seed: int = typer.Option(2026, "--seed"),
+    hgb_max_iter: int = typer.Option(220, "--hgb-max-iter"),
+    max_weight: float = typer.Option(8.0, "--max-weight"),
+    min_weight: float = typer.Option(0.15, "--min-weight"),
+    profile_bandwidth: float = typer.Option(2.0, "--profile-bandwidth"),
+    macro_bandwidth: float = typer.Option(1.5, "--macro-bandwidth"),
+) -> None:
+    """Train Experiment 20 drift-aware importance-weighted walk-forward HGB models."""
+    config = DriftAwareForecastConfig(
+        dataset_path=str(dataset),
+        output_dir=str(output_dir),
+        export_dir=str(export_dir),
+        target_column=target_column,
+        start_test_year=start_test_year,
+        end_test_year=end_test_year,
+        min_train_years=min_train_years,
+        random_seed=seed,
+        hgb_max_iter=hgb_max_iter,
+        max_weight=max_weight,
+        min_weight=min_weight,
+        profile_bandwidth=profile_bandwidth,
+        macro_bandwidth=macro_bandwidth,
+    )
+    result = run_drift_aware_forecast(config)
+    typer.echo(json.dumps(result, indent=2))
+
+
+@app.command("train-category-balanced")
+def train_category_balanced_cmd(
+    dataset: Path = typer.Option(Path("data/processed/independent_year_primary_dataset.csv"), "--dataset"),
+    output_dir: Path = typer.Option(Path("experiments/experiment_21_category_balanced_training"), "--output-dir"),
+    export_dir: Path = typer.Option(Path("export"), "--export-dir"),
+    target_column: str = typer.Option("target_primary_industry_relative_growth", "--target-column"),
+    start_test_year: int = typer.Option(2021, "--start-test-year"),
+    end_test_year: int = typer.Option(2024, "--end-test-year"),
+    k_folds: int = typer.Option(5, "--k-folds"),
+    repetitions: int = typer.Option(3, "--repetitions"),
+    min_train_years: int = typer.Option(3, "--min-train-years"),
+    seed: int = typer.Option(2026, "--seed"),
+    hgb_max_iter: int = typer.Option(300, "--hgb-max-iter"),
+    min_group_size: int = typer.Option(20, "--min-group-size"),
+    min_weight: float = typer.Option(0.20, "--min-weight"),
+    max_weight: float = typer.Option(8.0, "--max-weight"),
+    models: str = typer.Option(
+        "hgb_exp7_unweighted_audit,hgb_balanced_sic2_size_peer_class",
+        "--models",
+        help="Comma-separated Exp21 model variant names.",
+    ),
+) -> None:
+    """Train Exp21 category-balanced/invariant copies of Exp7."""
+    config = CategoryBalancedTrainingConfig(
+        dataset_path=str(dataset),
+        output_dir=str(output_dir),
+        export_dir=str(export_dir),
+        target_column=target_column,
+        start_test_year=start_test_year,
+        end_test_year=end_test_year,
+        k_folds=k_folds,
+        repetitions=repetitions,
+        min_train_years=min_train_years,
+        random_seed=seed,
+        hgb_max_iter=hgb_max_iter,
+        min_group_size=min_group_size,
+        min_weight=min_weight,
+        max_weight=max_weight,
+        model_names=tuple(part.strip() for part in models.split(",") if part.strip()),
+    )
+    result = run_category_balanced_training(config)
+    typer.echo(json.dumps(result, indent=2))
+
+
+@app.command("train-random-validation-balanced")
+def train_random_validation_balanced_cmd(
+    dataset: Path = typer.Option(Path("data/processed/independent_year_primary_dataset.csv"), "--dataset"),
+    output_dir: Path = typer.Option(Path("experiments/experiment_22_random_validation_balanced_training"), "--output-dir"),
+    target_column: str = typer.Option("target_primary_industry_relative_growth", "--target-column"),
+    start_test_year: int = typer.Option(2021, "--start-test-year"),
+    end_test_year: int = typer.Option(2024, "--end-test-year"),
+    k_folds: int = typer.Option(5, "--k-folds"),
+    repetitions: int = typer.Option(3, "--repetitions"),
+    min_train_years: int = typer.Option(3, "--min-train-years"),
+    seed: int = typer.Option(2026, "--seed"),
+    hgb_max_iter: int = typer.Option(300, "--hgb-max-iter"),
+    min_group_size: int = typer.Option(40, "--min-group-size"),
+    min_sample_weight: float = typer.Option(0.20, "--min-sample-weight"),
+    max_sample_weight: float = typer.Option(8.0, "--max-sample-weight"),
+) -> None:
+    """Train Exp22 with random validation folds and balanced training samples."""
+    config = RandomValidationBalancedTrainingConfig(
+        dataset_path=str(dataset),
+        output_dir=str(output_dir),
+        target_column=target_column,
+        start_test_year=start_test_year,
+        end_test_year=end_test_year,
+        k_folds=k_folds,
+        repetitions=repetitions,
+        min_train_years=min_train_years,
+        random_seed=seed,
+        hgb_max_iter=hgb_max_iter,
+        min_group_size=min_group_size,
+        min_sample_weight=min_sample_weight,
+        max_sample_weight=max_sample_weight,
+    )
+    result = run_random_validation_balanced_training(config)
+    typer.echo(json.dumps(result, indent=2))
+
+
+@app.command("train-regime-residual-corrector")
+def train_regime_residual_corrector_cmd(
+    dataset: Path = typer.Option(Path("data/processed/independent_year_primary_dataset.csv"), "--dataset"),
+    exp7_predictions: Path = typer.Option(
+        Path("experiments/experiment_7_walk_forward_pooled_cv_full_history/holdout_predictions.csv"),
+        "--exp7-predictions",
+    ),
+    output_dir: Path = typer.Option(Path("experiments/experiment_24_regime_residual_corrector"), "--output-dir"),
+    export_dir: Path = typer.Option(Path("export"), "--export-dir"),
+    start_test_year: int = typer.Option(2018, "--start-test-year"),
+    end_test_year: int = typer.Option(2024, "--end-test-year"),
+    min_meta_train_years: int = typer.Option(2, "--min-meta-train-years"),
+    max_correction: float = typer.Option(0.18, "--max-correction"),
+    macro_distance_bandwidth: float = typer.Option(3.0, "--macro-distance-bandwidth"),
+    seed: int = typer.Option(2026, "--seed"),
+) -> None:
+    """Train Exp24 macro-regime-gated residual correction ensemble on top of Exp7."""
+    config = RegimeResidualCorrectorConfig(
+        dataset_path=str(dataset),
+        exp7_predictions=str(exp7_predictions),
+        output_dir=str(output_dir),
+        export_dir=str(export_dir),
+        start_test_year=start_test_year,
+        end_test_year=end_test_year,
+        min_meta_train_years=min_meta_train_years,
+        random_seed=seed,
+        max_correction=max_correction,
+        macro_distance_bandwidth=macro_distance_bandwidth,
+    )
+    result = run_regime_residual_corrector(config)
+    typer.echo(json.dumps(result, indent=2))
+
+
+@app.command("train-macro-conditioned-moe")
+def train_macro_conditioned_moe_cmd(
+    dataset: Path = typer.Option(Path("data/processed/independent_year_primary_dataset.csv"), "--dataset"),
+    output_dir: Path = typer.Option(Path("experiments/experiment_25_macro_conditioned_moe"), "--output-dir"),
+    export_dir: Path = typer.Option(Path("export"), "--export-dir"),
+    full_history_predictions: Path = typer.Option(
+        Path("experiments/experiment_7_walk_forward_pooled_cv_full_history/holdout_predictions.csv"),
+        "--full-history-predictions",
+    ),
+    model_zoo_predictions: Path = typer.Option(
+        Path("experiments/experiment_6_temporal_model_zoo/classification_predictions.csv"),
+        "--model-zoo-predictions",
+    ),
+    start_test_year: int = typer.Option(2016, "--start-test-year"),
+    end_test_year: int = typer.Option(2024, "--end-test-year"),
+    min_meta_train_years: int = typer.Option(2, "--min-meta-train-years"),
+    temperature: float = typer.Option(0.08, "--temperature"),
+    seed: int = typer.Option(2026, "--seed"),
+) -> None:
+    """Train Exp25 macro-conditioned mixture-of-experts architecture."""
+    config = MacroConditionedMoeConfig(
+        dataset_path=str(dataset),
+        output_dir=str(output_dir),
+        export_dir=str(export_dir),
+        full_history_predictions=str(full_history_predictions),
+        model_zoo_predictions=str(model_zoo_predictions),
+        start_test_year=start_test_year,
+        end_test_year=end_test_year,
+        min_meta_train_years=min_meta_train_years,
+        random_seed=seed,
+        temperature=temperature,
+    )
+    result = run_macro_conditioned_moe(config)
     typer.echo(json.dumps(result, indent=2))
 
 

@@ -34,6 +34,7 @@ class WalkForwardPooledCVConfig:
     winsorize_lower: float = 0.01
     winsorize_upper: float = 0.99
     hgb_max_iter: int = 300
+    exclude_peer_group_size_feature: bool = False
 
 
 def run_walk_forward_pooled_cv(config: WalkForwardPooledCVConfig = WalkForwardPooledCVConfig()) -> dict:
@@ -117,6 +118,11 @@ def run_one_test_year(df: pd.DataFrame, test_year: int, config: WalkForwardPoole
     holdout_idx = np.flatnonzero(holdout_mask.to_numpy())
 
     feature_frame, feature_columns, metadata = build_temporal_feature_frame(df, train_pool_idx, config)
+    if config.exclude_peer_group_size_feature:
+        excluded = [column for column in feature_columns if "peer_group_size" in column]
+        feature_columns = [column for column in feature_columns if column not in excluded]
+        metadata["excluded_peer_group_size_features"] = excluded
+        metadata["excluded_peer_group_size_feature_count"] = len(excluded)
     pool_df = df.iloc[train_pool_idx].copy().reset_index(drop=False).rename(columns={"index": "row_index"})
     y_pool = pool_df["actual_outperform"].astype(int).to_numpy()
     strata = build_strata(pool_df, y_pool, config.k_folds)

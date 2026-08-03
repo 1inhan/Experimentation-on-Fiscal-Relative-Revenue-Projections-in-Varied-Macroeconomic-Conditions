@@ -1,0 +1,9 @@
+{
+  "experiment": "experiment_49_holdout_distribution_stress_test",
+  "method": "Evaluation-only stress test. Training predictions are fixed; holdout rows are resampled into skewed distributions. No retraining and no label leakage.",
+  "outputs": {
+    "replicates": "experiments/experiment_49_holdout_distribution_stress_test/stress_test_replicate_metrics.csv",
+    "summary": "experiments/experiment_49_holdout_distribution_stress_test/stress_test_summary_by_scenario.csv",
+    "deltas": "experiments/experiment_49_holdout_distribution_stress_test/stress_test_delta_mc_vs_exp7.csv"
+  }
+}
