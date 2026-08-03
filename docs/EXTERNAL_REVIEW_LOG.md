@@ -16,31 +16,18 @@ about when any given experiment was actually run.
 filesystem mtimes reflect the review schedule.** They are different things and
 should not be read against each other.
 
-## Observed review-pass timestamps
+The review ran over a short window near the end of the project, working through
+the backlog of results in bulk. Several weeks of experimental work were read in
+a handful of sittings, so the timestamps bunch up accordingly — that pattern
+reflects the pace of the reading, not the pace of the work.
 
-Recorded from the source tree before the artifacts were committed:
+The five preliminary experiments came from a separate working tree and were
+reviewed later still.
 
-| Review date | Files touched |
-| --- | --- |
-| 2026-07-28 | 3 |
-| 2026-07-29 | 151 |
-| 2026-07-30 | 1 |
-| 2026-07-31 | 110 |
-| 2026-08-01 | 126 |
-| 2026-08-02 | 200 |
-| 2026-08-03 | 164 |
-| 2026-08-06 | 2 |
-
-Full range: 2026-07-28 21:46:10 to 2026-08-06 04:10:19, across 757 files.
-
-The five preliminary experiments (see below) came from a separate working tree
-and were reviewed later still — all 50 of their files carry mtimes of
-2026-08-03 or 2026-08-04.
-
-The review therefore compressed roughly seven weeks of experimental work into a
-nine-day reading window. The concentration on 2026-08-02 and 2026-08-03 in
-particular reflects the reviewer catching up on the backlog near the end, not a
-burst of experimental activity on those two days.
+Note also that git does not record filesystem modification times. Cloning this
+repository gives every file the time of the clone, so the mtimes discussed here
+are a property of the original working tree, not of anything stored in version
+control.
 
 ## What is and isn't committed here
 
