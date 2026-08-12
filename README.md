@@ -1,6 +1,6 @@
 # Revenue Growth Relative to Industry Peers
 
-This repository contains a reproducible Python research pipeline for an undergraduate machine-learning thesis on:
+This repository contains a reproducible Python research pipeline focused on the question of:
 
 > Which company-level financial characteristics and macroeconomic conditions are associated with next-year revenue growth relative to industry peers?
 
